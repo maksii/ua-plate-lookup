@@ -1,0 +1,55 @@
+{
+  "id8": "2cd12755",
+  "title": "Інформація про транспортні засоби, що перебувають у розшуку у зв'язку з їх незаконним заволодінням",
+  "rel_path": "results/plates/Національна поліція України/Інформація про транспортні засоби, що перебувають у розшуку у зв'язку [2cd12755]",
+  "in_scope": true,
+  "dataset_kind": "stolen",
+  "scope_reason": "Registry of 79,353 vehicles wanted/seized for illegal seizure in Ukraine; provides plate, VIN, chassis, engine numbers, brand, model, color, kind, seizure date, and reporting police unit",
+  "region_hint": "Ukraine (national registry)",
+  "files": [
+    {
+      "rel": "carswanted.json",
+      "ext": ".json",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "json",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": null,
+      "header_row": null,
+      "data_starts_row": null,
+      "layout": "flat",
+      "record_grain": "one object per vehicle in array",
+      "field_map": {
+        "plate": "vehiclenumber",
+        "vin": "bodynumber",
+        "chassis_no": "chassisnumber",
+        "engine_no": "enginenumber",
+        "brand": "brand",
+        "model": "model",
+        "color": "color",
+        "kind": "cartype",
+        "seizure_date": "illegalseizuredate",
+        "organ_unit": "organunit"
+      },
+      "quirks": "JSON array of objects. enginenumber null in ~26,494 records (33.4%); bodynumber null in ~18,989 records (23.9%); organunit null/empty in 10 records. Fields 'id' and 'insertdate' are internal metadata, not about the specific car."
+    },
+    {
+      "rel": "carswanted_schema.json",
+      "ext": ".json",
+      "in_scope": false,
+      "skip_reason": "JSON schema definition file, not a data file; describes the structure of carswanted.json",
+      "format": null,
+      "encoding": null,
+      "delimiter": null,
+      "sheet": null,
+      "header_row": null,
+      "data_starts_row": null,
+      "layout": null,
+      "record_grain": null,
+      "field_map": {},
+      "quirks": null
+    }
+  ],
+  "notes": "National Police of Ukraine registry of wanted vehicles. Data fetched 2026-07-17. Total 79,353 records. Each record corresponds to one specific vehicle reported stolen or seized for illegal possession."
+}

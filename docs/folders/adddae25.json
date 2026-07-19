@@ -1,0 +1,11 @@
+{
+  "id8": "adddae25",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Виконавчий комітет Старокостянтинівської міської ради/Відомості про транспортні засоби, які обслуговують пасажирські автобус [adddae25]",
+  "in_scope": false,
+  "dataset_kind": "other",
+  "scope_reason": "Carrier/operator registry with personal names and addresses, not vehicle-specific data; despite title, contains list of carriers and municipal routes, not plates/VINs/colors/years",
+  "region_hint": "Старокостянтинів",
+  "files": [],
+  "notes": "File perelik-pereviznikiv-shcho-nad-2020.xlsx contains only carrier names, addresses, and route assignments; no vehicle attributes present"
+}

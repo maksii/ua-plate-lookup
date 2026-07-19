@@ -1,0 +1,32 @@
+{
+  "id8": "430834b7",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути",
+  "rel_path": "results/plates/Жмеринська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [430834b7]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet vehicles serving bus/trolleybus/tram routes with plate, operator, and route data",
+  "region_hint": "Жмеринськ",
+  "files": [
+    {
+      "rel": "vehicles.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "agency_id present but not mapped; routes may contain multiple values separated by comma"
+    }
+  ],
+  "notes": "Single XLSX file with 4 columns; vehicles assigned to private carrier 'Діліжанс'"
+}

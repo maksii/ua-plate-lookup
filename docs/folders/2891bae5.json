@@ -1,0 +1,11 @@
+{
+ "id8": "2891bae5",
+ "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні маршрути перевезення",
+ "rel_path": "results/plates/Виконавчий комітет Новокаховської міської ради/Відомості про транспортні засоби, які обслуговують пасажирські автобус [2891bae5]",
+ "in_scope": false,
+ "dataset_kind": "other",
+ "scope_reason": "route-level schedule table (route/operator/brand); no plate/VIN column",
+ "region_hint": "Нова Каховка",
+ "files": [],
+ "notes": "Limited dataset focused on municipal routes and vehicle types only. No registration, plate, or VIN information. Useful for fleet composition and capacity planning but requires cross-reference with plate-level data for specific vehicles."
+}

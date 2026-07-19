@@ -1,0 +1,60 @@
+{
+  "id8": "db83aeb7",
+  "title": "Відомості щодо транспортних засобів, які обслуговують пасажирські авто",
+  "rel_path": "results/plates/Тернопільська міська рада/Відомості щодо транспортних засобів, які обслуговують пасажирські авто [db83aeb7]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal transport fleet: vehicles (trolleybus, bus, tram) serving passenger routes in Ternopil with plate, brand, model, passenger capacity, operator, route",
+  "region_hint": "Тернопіль",
+  "files": [
+    {
+      "rel": "transportni-zasobi.json",
+      "ext": ".json",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "json",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "VehicleNumber",
+        "brand": "VehicleBrand",
+        "model": "VehicleModel",
+        "seats": "TotalSeats",
+        "operator": "Agencyld",
+        "route": "RouteNumber",
+        "kind": "route_type"
+      },
+      "quirks": "VehicleNumber is a numeric ID, not formatted as license plate; route_type values: тролейбус, автобус, трамвай"
+    },
+    {
+      "rel": "transportni-zasobi-2.json",
+      "ext": ".json",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "json",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "VehicleNumber",
+        "brand": "VehicleBrand",
+        "model": "VehicleModel",
+        "seats": "TotalSeats",
+        "operator": "Agencyld",
+        "route": "RouteNumber",
+        "kind": "route_type"
+      },
+      "quirks": "VehicleNumber includes both numeric IDs and formatted license plates (e.g. 'ВН 1391 ВН'); NumberSeated is column variant vs NumberSteaD in file 1"
+    }
+  ],
+  "notes": "Both JSON files share identical schema with minor column name variation (NumberSteaD vs NumberSeated for seated capacity breakdown). Both files list vehicles per route with brand, model, and total passenger capacity; only mapped core vehicle fields. Dropped: Id/id, rout_url, NumberSteaD/NumberSeated (capacity breakdown not in canonical vocab)."
+}

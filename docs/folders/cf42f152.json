@@ -1,0 +1,108 @@
+{
+  "id8": "cf42f152",
+  "title": "6. Відомості щодо транспортних засобів, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Тернопільська міська рада/6. Відомості щодо транспортних засобів, які обслуговують пасажирські а [cf42f152]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal passenger transport fleet records (buses, trolleybuses, trams) with plate, brand, model, route assignment, and seating capacity for each vehicle",
+  "region_hint": "Ternopil",
+  "files": [
+    {
+      "rel": "-.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle on a route",
+      "field_map": {
+        "plate": "VehicleNumber",
+        "brand": "VehicleBrand",
+        "model": "VehicleModel",
+        "kind": "route_type",
+        "route": "RouteNumber",
+        "operator": "AgencyId",
+        "seats": "TotalSeats"
+      },
+      "quirks": null
+    },
+    {
+      "rel": "6.-01.05.2023.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист2",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle on a route",
+      "field_map": {
+        "plate": "VehicleNumber",
+        "brand": "VehicleBrand",
+        "model": "VehicleModel",
+        "kind": "route_type",
+        "route": "RouteNumber",
+        "operator": "AgencyId",
+        "seats": "TotalSeats"
+      },
+      "quirks": null
+    },
+    {
+      "rel": "-30.10.2024.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle on a route",
+      "field_map": {
+        "plate": "VehicleNumber",
+        "brand": "VehicleBrand",
+        "model": "VehicleModel",
+        "kind": "route_type",
+        "route": "RouteNumber",
+        "operator": "AgencyId",
+        "seats": "TotalSeats"
+      },
+      "quirks": null
+    },
+    {
+      "rel": "6.-11.02.5025.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle on a route",
+      "field_map": {
+        "plate": "VehicleNumber",
+        "brand": "VehicleBrand",
+        "model": "VehicleModel",
+        "kind": "route_type",
+        "route": "RouteNumber",
+        "operator": "AgencyId",
+        "seats": "TotalSeats"
+      },
+      "quirks": null
+    }
+  ],
+  "notes": "All 4 files share identical schema: one row per vehicle with plate, brand, model, vehicle type, route, operator, and total passenger capacity. Files differ only in sheet names and content dates."
+}

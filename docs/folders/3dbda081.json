@@ -1,0 +1,66 @@
+{
+  "id8": "3dbda081",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Кострижівська селищна рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [3dbda081]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Vehicles serving municipal passenger bus routes with plate, make, model, capacity, operator, and route information",
+  "region_hint": "Кострижівська селищна рада",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "ascii",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity",
+        "oper_date": "dateFrom"
+      },
+      "quirks": "Data currently contains placeholder row with all zeros"
+    },
+    {
+      "rel": "vehicles-2.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "ascii",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity",
+        "oper_date": "dateFrom"
+      },
+      "quirks": "Data currently contains placeholder row with all zeros"
+    }
+  ],
+  "notes": "Both CSV files share identical schema. Dropped columns: uid, agencyId (internal IDs), status, dateUntil, capacity_seated, capacity_standing, wheelchairAccessible, isLowFloor, bikesAllowed (not vehicle-specific attributes)."
+}

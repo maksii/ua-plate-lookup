@@ -1,0 +1,28 @@
+{
+  "id8": "7a21c2e2",
+  "title": "Дані про паркування, у тому числі про розміщення майданчиків, їх операторів, обладнання та функціонування",
+  "rel_path": "results/plates/Калуська міська рада/Дані про паркування, у тому числі про розміщення майданчиків, їх опера [7a21c2e2]",
+  "in_scope": false,
+  "dataset_kind": "other",
+  "scope_reason": "Aggregate monthly statistics on parking fines (issued, paid, amounts); no specific vehicle, license plate, or car registration data",
+  "region_hint": "Kalush (Калуська міська рада)",
+  "files": [
+    {
+      "rel": "dani-pro-nakladeni-shtrafi-za-porushennia-pravil-parkuvannia-transportnikh-zasobiv.json",
+      "ext": ".json",
+      "in_scope": false,
+      "skip_reason": "Aggregate statistics (monthly fine counts and amounts), not specific-car data",
+      "format": "json",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": null,
+      "header_row": null,
+      "data_starts_row": null,
+      "layout": "flat",
+      "record_grain": "one record per month",
+      "field_map": {},
+      "quirks": null
+    }
+  ],
+  "notes": "Dataset contains only aggregate statistics by month; no car-specific or vehicle-identifying information present."
+}

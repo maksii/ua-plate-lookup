@@ -1,0 +1,35 @@
+{
+  "id8": "7c4635c9",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Кам'янопотоківська сільська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [7c4635c9]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Vehicle details (brand, model, year, license plate, seating capacity) for municipal passenger buses on specific routes in Krem'enchuk district.",
+  "region_hint": "Полтавська область",
+  "files": [
+    {
+      "rel": "shelters.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "cp1251",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "route": "№ avtobusnoho marshrutu",
+        "brand": "Marka model  DNZ transportnoho zasobu",
+        "model": "Marka model  DNZ transportnoho zasobu",
+        "plate": "Marka model  DNZ transportnoho zasobu",
+        "make_year": "Rik vypusku transportnoho zasobu",
+        "seats": "Pasazhyromistkist (kilkist sydyachykh mists z mistsem vodiya / stoyachi mistsya / zahalnopasazhyromistkist)\n"
+      },
+      "quirks": "Column 4 'Marka model DNZ' combines brand, model, and license plate as space-separated tokens; requires parsing to extract individual fields (pattern: BRAND MODEL PLATE where plate is final Cyrillic token). Passenger capacity (column 6) contains slash-separated counts: sitting/standing/total. File has duplicate header row at data row 4. Some plates use Latin letters (encoding variant or OCR artifact)."
+    }
+  ],
+  "notes": "Single vehicle record per route instance. Organization is Kам'янопотоківська village council (Kremenchuk municipal district). Dataset covers bus fleets for municipal routes."
+}

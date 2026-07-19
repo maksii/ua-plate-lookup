@@ -1,0 +1,66 @@
+{
+  "id8": "cf16e46b",
+  "title": "Відомості щодо транспортних засобів, які обслуговують пасажирські авто",
+  "rel_path": "results/plates/Виконавчий комітет Чорноморської міської ради/Відомості щодо транспортних засобів, які обслуговують пасажирські авто [cf16e46b]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet vehicles (buses, trolleybuses, trams) serving city routes in Chornomorsk with specific car attributes: plate, brand, model, fuel type, passenger capacity, operator, and route assignments",
+  "region_hint": "Чорноморськ",
+  "files": [
+    {
+      "rel": "vehicles-xlsx-arkush1.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_id",
+        "brand": "vehicle_brand",
+        "model": "vehicle_model",
+        "make_year": "vehicle_production_date",
+        "color": "vehicle_color",
+        "fuel": "fuel_type",
+        "kind": "vehicle_type",
+        "seats": "seating_passenger_capacity",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "13 meaningful columns; trailing empty columns are Excel export artifacts. 'null' string indicates missing values."
+    },
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "cp1251",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_id",
+        "brand": "vehicle_brand",
+        "model": "vehicle_model",
+        "make_year": "vehicle_production_date",
+        "color": "vehicle_color",
+        "fuel": "fuel_type",
+        "kind": "vehicle_type",
+        "seats": "seating_passenger_capacity",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "Same schema as vehicles-xlsx-arkush1.csv but different encoding (cp1251) and delimiter (;). 26 columns reported but only first 13 are meaningful; rest are empty. Route ID appears as single value here vs comma-separated list in first file."
+    }
+  ],
+  "notes": "Two CSV exports of the same municipal fleet dataset from different sources/formats. Both files contain vehicle information for city transport operators. Primary fields map cleanly to canonical vehicle attributes. Empty columns (agency_id, owerall_passenger_capacity, wheelchair_boarding) are not in canonical scope."
+}

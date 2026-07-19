@@ -1,0 +1,28 @@
+{
+  "id8": "2943701f",
+  "title": "Державний реєстр суб'єктів господарювання, які здійснюють приймання та",
+  "rel_path": "results/plates/Міністерство захисту довкілля та природних ресурсів України/Державний реєстр суб'єктів господарювання, які здійснюють приймання та [2943701f]",
+  "in_scope": false,
+  "dataset_kind": "other",
+  "scope_reason": "organizational registry of vehicle recycling businesses, not vehicle-specific data (contains only org names, addresses, contact info, and registration dates)",
+  "region_hint": null,
+  "files": [
+    {
+      "rel": "derzhavnii-reiestr-subiektiv-gospodariuvannia-iaki-zdiisniuiut-priimannia-ta-abo-rozbirannia-tr.xlsx",
+      "ext": ".xlsx",
+      "in_scope": false,
+      "skip_reason": "organizational registry, not vehicle data",
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per organization",
+      "field_map": {},
+      "quirks": "registry contains only business entities (names, addresses, contact info); no vehicle-specific fields"
+    }
+  ],
+  "notes": "Dataset is a business registry of organizations licensed to accept and/or disassemble vehicles for recycling. Contains organization names, legal forms, addresses, contact numbers, and registration dates. No vehicle registration data, VINs, plates, or vehicle specifications. Out of scope per requirements."
+}

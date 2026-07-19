@@ -1,0 +1,32 @@
+{
+  "id8": "b16a0baa",
+  "title": "Відомості щодо транспортних засобів, які обслуговують міські автобусні маршрути",
+  "rel_path": "results/plates/Покровська міська рада Дніпропетровської області/Відомості щодо транспортних засобів, які обслуговують міські автобусні [b16a0baa]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "License plates and routes for vehicles operating municipal bus services in Pokrovsk",
+  "region_hint": "Покровськ, Дніпропетровська область",
+  "files": [
+    {
+      "rel": "vidomosti-pro-transportni-zasobi-iaki-obslugovuiut-miski-marshruti-v-m-pokrov.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Номерний знак",
+        "operator": "Назва перевізника",
+        "route": "Номер маршруту"
+      },
+      "quirks": "agency_id column (Ідентифікатор перевізника) dropped — operator identifier not vehicle-specific; route_id may be numeric or alphanumeric"
+    }
+  ],
+  "notes": "Single XLSX file with 4 columns; 3 mapped to canonical (plate, operator, route), 1 dropped (operator ID)"
+}

@@ -1,0 +1,64 @@
+{
+  "id8": "d6a2fb77",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні маршрути перевезення",
+  "rel_path": "results/plates/Івано-Франківська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [d6a2fb77]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet of passenger vehicles (buses) with registration, vehicle specs, and route assignments",
+  "region_hint": "Івано-Франківськ",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": " vehicleNumber ",
+        "vin": " vehicleVin ",
+        "brand": " brand ",
+        "model": " model ",
+        "make_year": " year ",
+        "kind": " bodyType ",
+        "operator": " agencyName ",
+        "route": " routeId ",
+        "seats": "capacity"
+      },
+      "quirks": "VIN field contains 'null' for all records; plate may contain internal spaces; capacities split into total/seated/standing columns"
+    },
+    {
+      "rel": "vehicles-2.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": " vehicleNumber ",
+        "vin": " vehicleVin ",
+        "brand": " brand ",
+        "model": " model ",
+        "make_year": " year ",
+        "kind": " bodyType ",
+        "operator": " agencyName ",
+        "route": " routeId ",
+        "seats": "capacity"
+      },
+      "quirks": "VIN field contains 'null' for all records; plate may contain internal spaces; capacities split into total/seated/standing columns"
+    }
+  ],
+  "notes": "Both CSV files (vehicles.csv and vehicles-2.csv) share identical schema; both 47849 bytes. All vehicles are type 'автобус' (bus). Operating under ФОП (private entrepreneur) operators on local routes."
+}

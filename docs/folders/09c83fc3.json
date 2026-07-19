@@ -1,0 +1,32 @@
+{
+  "id8": "09c83fc3",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні маршрути перевезення",
+  "rel_path": "results/plates/Коростенська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [09c83fc3]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "License plates and operational data for municipal passenger buses in Korosten",
+  "region_hint": "Коростень",
+  "files": [
+    {
+      "rel": "vehicles_korosten.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Номерний знак",
+        "operator": "Назва перевізника",
+        "route": "Номер маршруту"
+      },
+      "quirks": "Plates may contain stray spaces; operator names include ФОП (private entrepreneur) titles; only 4 columns present (plate, operator name, operator id, route)"
+    }
+  ],
+  "notes": "Single XLSX file with minimal vehicle data. Only plate, operator, and route fields available; no vehicle physical characteristics (make, model, color, year, etc.)"
+}

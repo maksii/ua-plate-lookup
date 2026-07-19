@@ -1,0 +1,64 @@
+{
+ "id8": "50771ba3",
+ "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+ "rel_path": "results/plates/Київська міська державна адміністрація/Відомості про транспортні засоби, які обслуговують пасажирські автобус [50771ba3]",
+ "in_scope": true,
+ "dataset_kind": "municipal_fleet",
+ "scope_reason": "Municipal transport fleet data for Kyiv buses, trolleybuses and trams: plate numbers, VINs, brands, models, years, operators, routes, and passenger capacity",
+ "region_hint": "Київ",
+ "files": [
+  {
+   "rel": "25383769_vehicles.csv",
+   "ext": ".csv",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "delimited-text",
+   "encoding": "utf-8",
+   "delimiter": ",",
+   "sheet": null,
+   "header_row": 0,
+   "data_starts_row": 1,
+   "layout": "flat",
+   "record_grain": "one row per vehicle",
+   "field_map": {
+    "plate": "vehicleNumber",
+    "vin": "vehicleVin",
+    "kind": "bodyType",
+    "brand": "brand",
+    "model": "model",
+    "make_year": "year",
+    "operator": "agencyName",
+    "route": "routeId",
+    "seats": "capacity"
+   },
+   "quirks": "vehicleNumber/vehicleVin frequently 'null'; such rows drop at ETL"
+  },
+  {
+   "rel": "31725604_vehicles.json",
+   "ext": ".json",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "json",
+   "encoding": "utf-8-sig",
+   "delimiter": null,
+   "sheet": null,
+   "header_row": 0,
+   "data_starts_row": 1,
+   "layout": "flat",
+   "record_grain": "one record per vehicle (array of objects)",
+   "field_map": {
+    "plate": "vehicleNumber",
+    "vin": "vehicleVin",
+    "kind": "bodyType",
+    "brand": "brand",
+    "model": "model",
+    "make_year": "year",
+    "seats": "capacity",
+    "operator": "agencyName",
+    "route": "routeId"
+   },
+   "quirks": "UTF-8 BOM encoding; JSON array of 1291 objects; dateFrom/dateUntil fields present but not mapped (operate dates, not part of canonical vocabulary)"
+  }
+ ],
+ "notes": "Two representations of the same municipal fleet dataset: JSON file contains richer vehicle data (plate numbers, VINs, brand/model/year), while CSV has mostly null values for vehicle specifics. Both files include operator and route information. JSON source has 1291 vehicles, CSV has 696 vehicles."
+}

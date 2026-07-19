@@ -1,0 +1,11 @@
+{
+  "id8": "cfe8c2e7",
+  "title": "Дані про місцезнаходження комунальних об'єктів управління відходами, ї",
+  "rel_path": "results/plates/Чернівецька міська рада/Дані про місцезнаходження комунальних об'єктів управління відходами, ї [cfe8c2e7]",
+  "in_scope": false,
+  "dataset_kind": "other",
+  "scope_reason": "Dataset documents waste management facility locations, not vehicle registrations or data about specific cars",
+  "region_hint": "Чернівецька міська рада",
+  "files": [],
+  "notes": "Folder is empty; title indicates this is infrastructure data about waste management facilities, outside the scope of vehicle lookup database which requires data about specific cars (plates, VINs, brands, models, etc.)"
+}

@@ -1,0 +1,64 @@
+{
+  "id8": "acc33fff",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні маршрути перевезення",
+  "rel_path": "results/plates/Управління транспорту та зв'язку Івано-Франківської міської ради/Відомості про транспортні засоби, які обслуговують пасажирські автобус [acc33fff]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Vehicle data for municipal bus and trolleybus routes: license plates, makes, models, years, operators, routes, and passenger capacities",
+  "region_hint": "Івано-Франківськ",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": " vehicleNumber ",
+        "vin": " vehicleVin ",
+        "kind": " bodyType ",
+        "brand": " brand ",
+        "model": " model ",
+        "make_year": " year ",
+        "operator": " agencyName ",
+        "route": " routeId ",
+        "seats": "capacity"
+      },
+      "quirks": "column headers have leading/trailing spaces; VIN field is null for all rows; vehicle status available in 'status' column but not mapped; dateFrom and dateUntil appear to be years, not operation dates"
+    },
+    {
+      "rel": "vehicles-2.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": " vehicleNumber ",
+        "vin": " vehicleVin ",
+        "kind": " bodyType ",
+        "brand": " brand ",
+        "model": " model ",
+        "make_year": " year ",
+        "operator": " agencyName ",
+        "route": " routeId ",
+        "seats": "capacity"
+      },
+      "quirks": "column headers have leading/trailing spaces; VIN field is null for all rows; vehicle status available in 'status' column but not mapped; dateFrom and dateUntil appear to be years, not operation dates"
+    }
+  ],
+  "notes": "Both vehicles.csv and vehicles-2.csv contain identical schemas and data; 19 columns total, with 9 mapped to canonical vehicle attributes and 10 dropped as non-specific-car data (uid, agencyId, status, date fields, accessibility features, policies)"
+}

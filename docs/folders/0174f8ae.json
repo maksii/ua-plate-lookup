@@ -1,0 +1,35 @@
+{
+  "id8": "0174f8ae",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Хмільницька міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [0174f8ae]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Vehicles serving municipal passenger bus/trolleybus/tram routes with plates, makes, models, and passenger capacity.",
+  "region_hint": "Хмільницька",
+  "files": [
+    {
+      "rel": "29-2-vidomosti-pro-transportni-zasobi-iaki-obslugovuiut-pasazhirski-avtobusni-troleibusni-ta-tr.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "cp1251",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "brand": "vehicle_brand",
+        "model": "vehicle_model",
+        "seats": "passenger_capacity",
+        "route": "route_id",
+        "operator": "agency_name"
+      },
+      "quirks": "License plates may have stray spaces (row 10: 'АВ 0638АА'); agency_id (carrier ID) is not included in canonical mapping."
+    }
+  ],
+  "notes": "Single CSV file with 1 row header. Vehicles are municipal route carriers (ФОП and ТОВ entities). Encoding is cp1251 (Windows-1251 Cyrillic)."
+}

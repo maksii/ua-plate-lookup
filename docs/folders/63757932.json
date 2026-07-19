@@ -1,0 +1,44 @@
+{
+ "id8": "63757932",
+ "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+ "rel_path": "results/plates/Калуська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [63757932]",
+ "in_scope": true,
+ "dataset_kind": "municipal_fleet",
+ "scope_reason": "Specific vehicles (brand, model, plate, capacity) serving municipal passenger transport routes",
+ "region_hint": "Kalush (Kalуська), Ivano-Frankivsk Oblast",
+ "files": [
+  {
+   "rel": "vidomosti-pro-transportni-zasobi-iaki-obslugovuiut-pasazhirski-avtobusni-marshruti.csv",
+   "ext": ".csv",
+   "in_scope": false,
+   "skip_reason": "route table (route/operator/brand); no plate column",
+   "format": "delimited-text",
+   "encoding": "utf-8",
+   "delimiter": ",",
+   "sheet": null,
+   "header_row": 3,
+   "data_starts_row": 4,
+   "layout": "section",
+   "record_grain": "one row per route with multiple vehicles aggregated per route",
+   "field_map": {},
+   "quirks": "Multiple vehicles per route are on the same row separated by whitespace; requires parsing vehicle arrays from space-delimited strings within each row"
+  },
+  {
+   "rel": "vidomosti-pro-transportni-zasobi-iaki-obslugovuiut-pasazhirski-avtobusni-marshruti-1.csv",
+   "ext": ".csv",
+   "in_scope": false,
+   "skip_reason": "route table (route/operator/brand); no plate column",
+   "format": "delimited-text",
+   "encoding": "utf-8",
+   "delimiter": ",",
+   "sheet": null,
+   "header_row": 3,
+   "data_starts_row": 4,
+   "layout": "section",
+   "record_grain": "one row per route with multiple vehicles aggregated per route",
+   "field_map": {},
+   "quirks": "Multiple vehicles per route are on the same row separated by whitespace; requires parsing vehicle arrays from space-delimited strings within each row"
+  }
+ ],
+ "notes": "Both files are identical in structure and content. Title row at row 1; empty row at row 2; headers at row 3. Data contains multiple vehicles per route encoded as space-separated values within single row cells for model, brand, plate, and seats columns."
+}

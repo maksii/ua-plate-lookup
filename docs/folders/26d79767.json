@@ -1,0 +1,35 @@
+{
+  "id8": "26d79767",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Байковецька сільська рада Тернопільського району Тернопільської област/Відомості про транспортні засоби, які обслуговують пасажирські автобус [26d79767]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet vehicles serving passenger bus routes; records vehicle plate, brand, model, capacity, and route assignments",
+  "region_hint": "Тернопільська область",
+  "files": [
+    {
+      "rel": "transportni-zasobi.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "cp1251",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle assignment to a route",
+      "field_map": {
+        "plate": "vehicle_number",
+        "brand": "brand",
+        "model": "model",
+        "seats": "capacity",
+        "kind": "route_type",
+        "route": "route_id"
+      },
+      "quirks": "Same vehicle may appear in multiple rows for different routes; route_type column is constant ('автобус') indicating all records are buses"
+    }
+  ],
+  "notes": "Single file dataset from Ternopil region municipal council. Vehicle numbers appear to be Ukrainian license plates; brands include Bogdan and BAZ (Ukrainian manufacturers)."
+}

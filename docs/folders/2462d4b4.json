@@ -1,0 +1,58 @@
+{
+  "id8": "2462d4b4",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Шептицька міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [2462d4b4]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet: individual bus vehicles with plates, brands, models, years, VINs, operators, routes, capacity — used for passenger transport on scheduled routes.",
+  "region_hint": "Шептицька міська рада",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf_8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per route with multiple vehicles packed into cells",
+      "field_map": {
+        "plate": "stateNumberVehicle",
+        "model": "modelVehicles",
+        "route": "routeNumber"
+      },
+      "quirks": "Multiple vehicles per row — plates and models are semicolon-separated values within single cells; passengerCapacityVehicle is all 'null'; requires unpacking to extract individual vehicle records."
+    },
+    {
+      "rel": "vehicles_2026-01-01.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf_8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity"
+      },
+      "quirks": "dateFrom/dateUntil represent operation period, not a single operation date; some VINs are 'null'; status field indicates active use but not mapped to canonical vocabulary."
+    }
+  ],
+  "notes": "Second file (vehicles_2026-01-01.csv) is normalized, one vehicle per row with complete specs. First file (vehicles.csv) is route-centric with multi-vehicle packing — requires parsing semicolon-delimited cells to extract individual records. Both provide vehicle identification and operator/route context for municipal bus fleet."
+}

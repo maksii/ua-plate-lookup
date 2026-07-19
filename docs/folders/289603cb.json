@@ -1,0 +1,38 @@
+{
+  "id8": "289603cb",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Рівненська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [289603cb]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal bus fleet for Rivne city (Рівненська міська рада) serving passenger routes; contains vehicle registration, VIN, specifications, and route assignments",
+  "region_hint": "Рівне",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity"
+      },
+      "quirks": "bodyType is always 'автобус' (bus-only fleet); brand/model may have trailing/leading spaces; capacity field contains total passenger capacity; validity period (dateFrom/dateUntil) is 3 years; some agencyId values are masked (agencyId shows as '3002******' for private operators)"
+    }
+  ],
+  "notes": "Single file dataset with 19 columns total; 9 columns map to canonical car attributes, 10 columns are out-of-scope (operational status, amenities, capacity breakdowns, identifiers)"
+}

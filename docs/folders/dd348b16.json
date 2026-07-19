@@ -1,0 +1,38 @@
+{
+  "id8": "dd348b16",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Чорноморська міська рада Одеського району Одеської області/Відомості про транспортні засоби, які обслуговують пасажирські автобус [dd348b16]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal transit fleet with vehicle technical specs: license plates, makes/models, passenger capacities, routes for bus/trolleybus/tram services",
+  "region_hint": "Одеська область",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity"
+      },
+      "quirks": "uid and agencyId are internal identifiers not mapped; dateFrom/dateUntil appear to be operation dates but don't align with canonical oper_date (which expects registration operation); VIN is consistently null in this dataset; year is consistently null; capacity_seated and capacity_standing are sub-breakdowns of total capacity"
+    }
+  ],
+  "notes": "Single municipal transit fleet file from Chornomorsk city council. Vehicles are mostly Mercedes and Iveco buses serving routes 1+ operated by municipal transit company. No year-of-manufacture data provided."
+}

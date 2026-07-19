@@ -1,0 +1,38 @@
+{
+  "id8": "b67f08fe",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Вараська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [b67f08fe]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal public transport vehicles (buses) with plate, VIN, model, brand, seating capacity, route, and operator info",
+  "region_hint": "Вараська міська рада",
+  "files": [
+    {
+      "rel": "vehicles_2026-01-01.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity"
+      },
+      "quirks": "year field formatted as date (YYYY-01-01); 'null' string value indicates missing data; capacity appears as string or numeric"
+    }
+  ],
+  "notes": "Single CSV file with 1 municipal operator (Комунальне підприємство «Благоустрій» Вараської міської ради) managing public bus fleet"
+}

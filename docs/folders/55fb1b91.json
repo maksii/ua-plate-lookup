@@ -1,0 +1,118 @@
+{
+  "id8": "55fb1b91",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Бобровицька міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [55fb1b91]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet vehicles serving public transport routes (buses, trolleybuses, trams) with registration, VIN, brand, model, year, capacity, and routing information.",
+  "region_hint": "Бобровицька",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity"
+      },
+      "quirks": "string 'null' means missing; capacity_seated and capacity_standing are breakdowns of total capacity"
+    },
+    {
+      "rel": "vehicles-stanom-na-01-06-2021.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle-route assignment as of 2021-06-01",
+      "field_map": {
+        "plate": "Номерний знак",
+        "operator": "Назва перевізника",
+        "route": "Номер маршруту"
+      },
+      "quirks": "Header row shows Ukrainian labels; plate may contain trailing spaces"
+    },
+    {
+      "rel": "vehicles-stanom-na-01-06-2022.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle-route assignment as of 2022-06-01",
+      "field_map": {
+        "plate": "Номерний знак",
+        "operator": "Назва перевізника",
+        "route": "Номер маршруту"
+      },
+      "quirks": "Header row shows Ukrainian labels; plate may contain trailing spaces"
+    },
+    {
+      "rel": "vehicles-stanom-na-11-07-2023.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle-route assignment as of 2023-07-11",
+      "field_map": {
+        "plate": "Номерний знак",
+        "operator": "Назва перевізника",
+        "route": "Номер маршруту"
+      },
+      "quirks": "Header row shows Ukrainian labels; plate may contain trailing spaces"
+    },
+    {
+      "rel": "vehicles-stanom_na_01-01-2025.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle-route assignment as of 2025-01-01",
+      "field_map": {
+        "plate": "Номерний знак",
+        "operator": "Назва перевізника",
+        "route": "Номер маршруту"
+      },
+      "quirks": "Header row shows Ukrainian labels; plate may contain trailing spaces"
+    }
+  ],
+  "notes": "CSV file contains detailed vehicle specs (VIN, brand, model, year, capacity); XLSX files are dated snapshots (2021, 2022, 2023, 2025) of vehicle-route assignments with minimal fields. All XLSX files share identical schema and field mappings."
+}

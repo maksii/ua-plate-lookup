@@ -1,0 +1,28 @@
+{
+  "id8": "3ff82c3b",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Мурованська сільська рада об'єднаної територіальної громади Пустомитів/Відомості про транспортні засоби, які обслуговують пасажирські автобус [3ff82c3b]",
+  "in_scope": false,
+  "dataset_kind": "other",
+  "scope_reason": "Route and operator information document without vehicle-level identifiers; mentions vehicle models (Електрон А18501, МАЗ 203.069) and route details but lacks plates, VINs, registration dates, and technical specifications needed to identify specific vehicles",
+  "region_hint": "Львівська область",
+  "files": [
+    {
+      "rel": "vidomosti-pro-transportni-zasobi-iaki-obslugovuiut-pasazhirski-avtobusni.xlsx",
+      "ext": ".xlsx",
+      "in_scope": false,
+      "skip_reason": "Route/operator descriptive document; vehicle models mentioned in text only, no individual vehicle identifiers (plates, VINs), no registration operations, no technical specs beyond capacity",
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Аркуш1",
+      "header_row": 0,
+      "data_starts_row": 0,
+      "layout": "section",
+      "record_grain": "route descriptions with embedded metadata",
+      "field_map": {},
+      "quirks": "Unstructured document format with title row followed by sections; vehicle models mentioned in natural language text (e.g., 'Курсують маршрутом №9 автобуси Електрон А18501 та МАЗ 203.069'); capacity values (seats, total capacity) and operator names scattered across rows"
+    }
+  ],
+  "notes": "Single XLSX file with 40 rows, 2 columns. Contains narrative descriptions of 3 bus routes (№9 urban, №114 suburban, №9 intercity) with operator names, capacities, fares, and schedules. While titled as vehicle information, data is route-centric rather than vehicle-centric; no database records per vehicle."
+}

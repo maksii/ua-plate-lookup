@@ -1,0 +1,34 @@
+{
+  "id8": "58fe87a9",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Кременчуцька міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [58fe87a9]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet: specific buses/trams/trolleybuses with license plates, makes, models, passenger capacity serving Kremenchuk city routes",
+  "region_hint": "Кременчук",
+  "files": [
+    {
+      "rel": "info_trancport.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "route": "Номер маршруту",
+        "brand": "Мака, модель",
+        "model": "Мака, модель",
+        "plate": "Державний номер ",
+        "seats": "Пасажиромісткість"
+      },
+      "quirks": "Make and model are combined in one column (e.g., 'BOGDAN A-092', 'MERCEDES-BENZ 0405'); column 'Кількість транспортних засобів на маршруті' (count of vehicles on route) is aggregate summary, excluded from field_map"
+    }
+  ],
+  "notes": ""
+}

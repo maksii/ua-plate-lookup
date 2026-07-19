@@ -1,0 +1,57 @@
+{
+  "id8": "5048154a",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Берегівська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [5048154a]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal bus fleet registry with vehicle plates, brands, capacity, and manufacture years",
+  "region_hint": "Берегівська міська рада",
+  "files": [
+    {
+      "rel": "economika37.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "route": "№ маршруту",
+        "brand": "Марка автобуса",
+        "plate": "Держ. номер",
+        "seats": "Пасажиро-місткість ",
+        "make_year": "Рік випуску",
+        "operator": "Переможець конкурсу"
+      },
+      "quirks": "Plate field contains stray spaces (e.g. 'АО 69-43 АC '); operator field includes vendor type in parentheses"
+    },
+    {
+      "rel": "economika37-2020-1.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "route": "№ маршруту",
+        "brand": "Марка автобуса",
+        "plate": "Держ. номер",
+        "seats": "Пасажиро-місткість ",
+        "make_year": "Рік випуску"
+      },
+      "quirks": "Plate field contains variable spacing; no operator field in this version"
+    }
+  ],
+  "notes": "Both XLSX files share the same core schema (route, brand, plate, capacity, year); economika37.xlsx includes an operator field that economika37-2020-1.xlsx lacks. Data describes municipal bus fleet deployed on routes in Beregove."
+}

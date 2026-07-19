@@ -1,0 +1,54 @@
+{
+  "id8": "0af15bd7",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Охтирська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [0af15bd7]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Specific vehicle data for municipal passenger transport (buses, trolleybuses, trams): plates, brands, models, seats, operators, routes",
+  "region_hint": "Охтирськ, Сумська область",
+  "files": [
+    {
+      "rel": "transportni-zasobi-iaki-obslugovuiut-marshruti-perevezennia.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "agency_id column (перевізника identifier) not included; column headers may have English/Ukrainian variants depending on file encoding; operator field contains FOP (physical person entrepreneur) names rather than generic org identifiers"
+    },
+    {
+      "rel": "transportni-zasobi-okhtirka-2024.xls",
+      "ext": ".xls",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xls",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Автобуси Охтирка",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "route": "NumberRoute",
+        "brand": "BrandBus",
+        "model": "ModelBus",
+        "plate": "ТumberState",
+        "seats": "Passenger Capacity"
+      },
+      "quirks": "Brand and model data contains mixed case inconsistencies (e.g., 'Рута' vs 'РУТА'); model field sometimes appends Cyrillic suffixes (СПГ); plate field sometimes contains spaces (e.g., 'ВМ 4747АА'); ТumberState column name appears corrupted/unclear (possibly 'Табельний номер' or 'Державний номер' state number)"
+    }
+  ],
+  "notes": "Two files contain overlapping vehicle data from same municipal fleet. File 1 includes operator identifiers and names; File 2 includes technical details (brand/model/seats). Both files reference same vehicles by plate number. Data appears to be 2024 snapshot of active vehicles serving routes in Охтирськ city."
+}

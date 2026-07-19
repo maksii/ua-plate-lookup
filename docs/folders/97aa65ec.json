@@ -1,0 +1,39 @@
+{
+  "id8": "97aa65ec",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Чортківська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [97aa65ec]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Vehicle data for municipal public transport (buses, trolleybuses, trams) serving Chortkiv city routes with plates, VINs, specs, operator, and route assignments",
+  "region_hint": "Чортків",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity",
+        "oper_date": "dateFrom"
+      },
+      "quirks": "BOM (\\ufeff) in first column header; 'null' string marks missing values; capacity broken down into seated and standing; status field indicates operational status (не всі використовуються)"
+    }
+  ],
+  "notes": "Single file with 1947 bytes containing vehicle registry for municipal transport operator. All canonical vehicle attributes mapped: plates, VINs, make/model/year, body type (автобус/мікроавтобус), passenger capacity, operator name, and route assignment. Dropped: agencyId, status, dateUntil, capacity_seated, capacity_standing, wheelchairAccessible, isLowFloor, bikesAllowed (accessibility/comfort features out of scope)."
+}

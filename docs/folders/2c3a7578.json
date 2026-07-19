@@ -1,0 +1,41 @@
+{
+  "id8": "2c3a7578",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Сенчанська сільська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [2c3a7578]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Specific vehicle data for municipal public transport fleet (buses, trolleybuses, trams) including registration, brand, model, year, color, fuel, type, capacity, routes",
+  "region_hint": "Сенчанська сільська рада",
+  "files": [
+    {
+      "rel": "vehicles-1.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "vin": "vehicle_vin",
+        "operator": "agency_name",
+        "route": "route_id",
+        "brand": "vehicle_brand",
+        "model": "vehicle_model",
+        "make_year": "vehicle_production_year",
+        "oper_date": "registration_date",
+        "color": "vehicle_color",
+        "fuel": "fuel_type",
+        "kind": "vehicle_type",
+        "seats": "seating_passenger_capacity"
+      },
+      "quirks": "File contains headers and placeholder 'null' row but no actual data records (empty dataset)"
+    }
+  ],
+  "notes": "File is empty (no data rows) but field mapping is complete based on column headers"
+}

@@ -1,0 +1,48 @@
+{
+  "id8": "8b259e7c",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Новомосковська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [8b259e7c]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet vehicles serving passenger bus routes with license plates, operator names, and route assignments",
+  "region_hint": "Новомосковськ",
+  "files": [
+    {
+      "rel": "perelik-ob-iektiv-konkursiv-vidomosti-pro-transportni-zasobi.xlsx",
+      "ext": ".xlsx",
+      "in_scope": false,
+      "skip_reason": "Route specifications and tender requirements, not specific vehicles with plates",
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 1,
+      "data_starts_row": 2,
+      "layout": "flat",
+      "record_grain": "one row per route",
+      "field_map": {},
+      "quirks": "First row is a title; header is in row 1"
+    },
+    {
+      "rel": "vidomosti-pro-transportni-zasobi-pereviznikiv-stanom-na-01-06-2021.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Номерний знак",
+        "operator": "Назва перевізника",
+        "route": "Номер маршруту"
+      },
+      "quirks": "Plate numbers may contain leading/trailing spaces; operator is ФОП (private entrepreneur) or likely entity name"
+    }
+  ],
+  "notes": "Two files: first is route-level tender info (out of scope); second is vehicle registry with 11+ vehicle records mapping plate to operator and route"
+}

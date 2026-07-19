@@ -1,0 +1,40 @@
+{
+  "id8": "057a03fb",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Дніпровська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [057a03fb]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Specific vehicles (buses, trolleybuses, trams) operated by municipal carrier in Dnipro with registration, operator, brand, model, year, capacity, and fuel data.",
+  "region_hint": "Дніпро",
+  "files": [
+    {
+      "rel": "vehicles.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "vin": "vehicle_vin",
+        "brand": "vehicle_brand",
+        "model": "vehicle_model",
+        "make_year": "vehicle_production_year",
+        "color": "vehicle_color",
+        "fuel": "fuel_type",
+        "kind": "vehicle_type",
+        "operator": "agency_name",
+        "route": "route_id",
+        "seats": "owerall_passenger_capacity"
+      },
+      "quirks": "String 'null' represents missing values; color and registration certificate fields sparse/all null; vehicle_type contains numeric code (e.g. 800) not descriptive text; accessibility info column (Доступність) describes vehicle features but not in canonical vocab; two capacity columns exist, mapped total (owerall) to seats; operator identifier column (3rd column, blank header) contains numeric codes for carrier, not mapped"
+    }
+  ],
+  "notes": "Single XLSX file with Ukrainian headers. File contains municipal trolleybus and tram fleet (electric vehicles). Some columns like registration_id/date have only null values. Dataset sourced from data.gov.ua."
+}

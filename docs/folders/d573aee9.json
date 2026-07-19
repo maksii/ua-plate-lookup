@@ -1,0 +1,11 @@
+{
+ "id8": "d573aee9",
+ "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+ "rel_path": "results/plates/Виконавчий комітет Нікопольської міської ради Дніпропетровської область/Відомості про транспортні засоби, які обслуговують пасажирські автобус [d573aee9]",
+ "in_scope": false,
+ "dataset_kind": "other",
+ "scope_reason": "route-level schedule tables (route/operator/brand summary); no plate/VIN column",
+ "region_hint": "Нікопольська",
+ "files": [],
+ "notes": "Dataset folder is empty; no data files found. The dataset title indicates it should contain municipal vehicle information but extraction or data presence is incomplete."
+}

@@ -1,0 +1,34 @@
+{
+  "id8": "a1d9e921",
+  "title": "Відомості щодо транспортних засобів, які обслуговують пасажирські авто",
+  "rel_path": "results/plates/Департамент житлово-комунального господарства Горішньоплавнівської міс/Відомості щодо транспортних засобів, які обслуговують пасажирські авто [a1d9e921]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal transport fleet vehicles serving passenger bus routes with plate numbers, brand, model, and passenger capacity",
+  "region_hint": "Горішньоплавнівськ",
+  "files": [
+    {
+      "rel": "vidomosti-shchodo-transportnikh-zasobiv-iaki-obslugovuiut-pasazhirski-avtobusni-marshruti-perev.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 5,
+      "data_starts_row": 6,
+      "layout": "flat",
+      "record_grain": "one row per route (may contain multiple vehicles per cell)",
+      "field_map": {
+        "plate": "Державний номер",
+        "brand": "Марка",
+        "model": "Модель",
+        "seats": "Пасажироміскість",
+        "route": "Назва маршруту"
+      },
+      "quirks": "Multiple vehicles per row are space/line-separated within cells; passenger capacity shown as seated/standing format (e.g. '86/39'); brand and model cells may contain multiple entries spanning multiple lines"
+    }
+  ],
+  "notes": "Single file dataset; municipal bus fleet routes and their assigned vehicles"
+}

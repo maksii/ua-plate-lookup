@@ -1,0 +1,32 @@
+{
+  "id8": "262e9c93",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Липовецька міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [262e9c93]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal bus fleet vehicles with license plates, operator names, and route assignments",
+  "region_hint": "Хмельницька область",
+  "files": [
+    {
+      "rel": "vehicles.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Номерний знак",
+        "operator": "Назва перевізника",
+        "route": "Номер маршруту"
+      },
+      "quirks": "operator field contains both legal entity names (ТОВ) and private entrepreneur names (ФОП) in mixed format; separate operator ID column is organizational metadata, not vehicle-specific"
+    }
+  ],
+  "notes": "Single xlsx file with vehicles serving passenger bus, trolleybus, and tram routes in Lipovets; 4 data rows visible (likely more in full file)"
+}

@@ -1,0 +1,39 @@
+{
+  "id8": "33cc531a",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські маршрут",
+  "rel_path": "results/plates/Відділ транспорту та зв'язку виконавчого комітету Бердянської міської/Відомості про транспортні засоби, які обслуговують пасажирські маршрут [33cc531a]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Fleet of vehicles serving municipal passenger routes in Berdyansk with registration, technical specifications, and route assignment",
+  "region_hint": "Бердянськ",
+  "files": [
+    {
+      "rel": "reiestr-transportnikh-zasobiv-m-berdiansk.xls",
+      "ext": ".xls",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "excel",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Номерний знак",
+        "brand": "Марка",
+        "model": "Модель",
+        "make_year": "Рік виробництва",
+        "color": "Колір",
+        "fuel": "Тип пального",
+        "kind": "Тип транспортного засобу",
+        "seats": "Загальна пасажиромісткість",
+        "operator": "Назва",
+        "route": "Ідентифікатор маршруту"
+      },
+      "quirks": "Column 'Тип транспортного засобу' contains code (e.g. '700'); column 'Ідентифікатор' contains personal owner names (out of scope, not mapped); column 'Пасажиромісткість сидячих місць' is seating capacity, mapped to overall capacity instead; column 'Доступність' is wheelchair accessibility (not vehicle-specific, not mapped). Sheets Лист2 and Лист3 are empty."
+    }
+  ],
+  "notes": ""
+}

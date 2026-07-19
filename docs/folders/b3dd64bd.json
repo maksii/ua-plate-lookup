@@ -1,0 +1,32 @@
+{
+  "id8": "b3dd64bd",
+  "title": "2.22 Відомості про транспортні засоби, які обслуговують пасажирські ав",
+  "rel_path": "results/plates/Вінницька міська рада/2.22 Відомості про транспортні засоби, які обслуговують пасажирські ав [b3dd64bd]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet vehicles serving passenger bus, trolleybus and tram routes in Vinnytsia",
+  "region_hint": "Вінницька (Vinnytsia)",
+  "files": [
+    {
+      "rel": "vehicles.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "vehicle_number contains fleet/route number with model information in parentheses (e.g., '152 (Татра КТ-4SU)'); route_id is mostly null; agency_id column omitted as organizational metadata not vehicle-specific"
+    }
+  ],
+  "notes": "Single XLSX file with 4 columns; 3 of 4 columns map to in-scope vehicle attributes (agency_id is organizational identifier, not vehicle-specific)"
+}

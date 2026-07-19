@@ -1,0 +1,130 @@
+{
+  "id8": "755ee354",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення (марка, модель, державний номер, пасажиромісткість)",
+  "rel_path": "results/plates/Болехівська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [755ee354]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal vehicles (buses) operating passenger routes with registration, brand, model, and capacity data",
+  "region_hint": "Болехів, Івано-Франківськ",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "plate contains Cyrillic; agency_id is EDRPOU but not mapped"
+    },
+    {
+      "rel": "vidomosti-pro-transportni-zasobi.xls",
+      "ext": ".xls",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlrd-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Перевізники",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "route": "Маршрут",
+        "brand": "Марка автобуса",
+        "model": "Модель",
+        "plate": "Державний номер",
+        "seats": "Пасажиро-місткість"
+      },
+      "quirks": "contains vehicle detail with Ukrainian headers; plates have spaces"
+    },
+    {
+      "rel": "vidomosti-pro-transportni-zasobi.xls",
+      "ext": ".xls",
+      "in_scope": false,
+      "skip_reason": "procurement and construction data (costs, contractors, addresses, dates) — not vehicle-specific information",
+      "format": "xlrd-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист2",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": null,
+      "field_map": {},
+      "quirks": "mixed data from different city (Луцьк) and different context"
+    },
+    {
+      "rel": "vidomosti-pro-transportni-zasobi-iaki-obslugorvuiut-pasazhirski-avtobusni-marshruti-perevezenni.xls",
+      "ext": ".xls",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlrd-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "duplicate of CSV in XLS format; same schema"
+    },
+    {
+      "rel": "vidomosti-pro-transportni-zasobi-iaki-obslugorvuiut-pasazhirski-avtobusni-marshruti-perevezenni-2.xls",
+      "ext": ".xls",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlrd-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "duplicate of CSV in XLS format; same schema"
+    },
+    {
+      "rel": "vidomosti-pro-transportni-zasobi-iaki-obslugorvuiut-pasazhirski-avtobusni-marshruti-perevezenni-3.xls",
+      "ext": ".xls",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlrd-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "duplicate of CSV in XLS format; same schema"
+    }
+  ],
+  "notes": "Three XLS files appear to be duplicates with identical schema to vehicles.csv. Main vehicle detail (brand, model, seats, plate, route) found only in 'Перевізники' sheet. Second sheet ('Лист2') in first XLS contains out-of-scope procurement data; dropped."
+}

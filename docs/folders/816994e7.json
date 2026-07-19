@@ -1,0 +1,47 @@
+{
+  "id8": "816994e7",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Виконавчий комітет Славутської міської ради/Відомості про транспортні засоби, які обслуговують пасажирські автобус [816994e7]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Roster of vehicles serving municipal passenger bus routes with plate, route assignment, and operator reference",
+  "region_hint": "Славута, Хмельницька область",
+  "files": [
+    {
+      "rel": "-.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Номерний знак",
+        "route": "Номер маршруту"
+      },
+      "quirks": "Operator ID (Ідентифікатор перевізника) mostly masked with '**********'; operator name (Назва перевізника) contains personal ФОП names and company names mixed together, excluded from scope per spec (owner names out-of-scope). Only 5 vehicle records present, remaining rows empty."
+    },
+    {
+      "rel": "vidomosti-shchodo-transportnikh-zasobiv.doc",
+      "ext": ".doc",
+      "in_scope": false,
+      "skip_reason": "Unstructured Word document, no parseable vehicle data",
+      "format": null,
+      "encoding": null,
+      "delimiter": null,
+      "sheet": null,
+      "header_row": null,
+      "data_starts_row": null,
+      "layout": null,
+      "record_grain": null,
+      "field_map": {},
+      "quirks": null
+    }
+  ],
+  "notes": "Dataset contains roster of 5 municipal bus fleet vehicles (Славuta city). Plates use ВХ prefix (Хмельницька область). Operator information excluded as it consists primarily of personal ФОП names, which are out-of-scope per data policy."
+}

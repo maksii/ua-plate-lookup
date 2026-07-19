@@ -1,0 +1,92 @@
+{
+  "id8": "7ced8728",
+  "title": "Відомості щодо транспортних засобів, які обслуговують пасажирські міські автобусні, тролейбусні та трамвайні маршрути",
+  "rel_path": "results/plates/Управління транспорту і зв'язку Житомирської міської ради/Відомості щодо транспортних засобів, які обслуговують пасажирські місь [7ced8728]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet information for buses, trolleybuses, and trams with vehicle specifications, registration numbers, and route assignments",
+  "region_hint": "Житомир",
+  "files": [
+    {
+      "rel": "vidomosti-pro-tz-avtobusni-pasazhirom-kil-t-na-marshr.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "section",
+      "record_grain": "one row per vehicle (grouped by route)",
+      "field_map": {
+        "route": "Маршрут",
+        "brand": "Марка, модель ТЗ",
+        "plate": "Державний номер ТЗ",
+        "seats": "Загальна пасажиромісткість"
+      },
+      "quirks": "Column 'Марка, модель ТЗ' contains mixed brand/model values; route name spans multiple rows; 'Кількість ТЗ на маршруті' is aggregate (dropped)"
+    },
+    {
+      "rel": "vidomosti-pro-tz-tramvayi-marka-model-dnz-pasazhirom-kil-t-na-marshr.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "section",
+      "record_grain": "one row per tram (grouped by route)",
+      "field_map": {
+        "route": "Назва маршруту",
+        "brand": "Марка вагону",
+        "model": "Модель",
+        "plate": "Реєстраційний номер",
+        "seats": "Пасажиромісткість"
+      },
+      "quirks": "Registration numbers are tram identifiers (single/double digits), not license plates; route name spans multiple rows; weekday/weekend vehicle counts are aggregate (dropped)"
+    },
+    {
+      "rel": "vidomosti-pro-tz-troleibusi-marka-model-dnz-pasazhiromistkist.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per trolleybus",
+      "field_map": {
+        "brand": "Марка тролейбуса",
+        "model": "Модель",
+        "plate": "Реєстраційний номер",
+        "seats": "Пасажиромісткість"
+      },
+      "quirks": "Registration numbers are trolleybus identifiers (4-digit numbers like 1006, 1016), not license plates; sequence column (№ з/п) dropped"
+    },
+    {
+      "rel": "troleibusni-marshruti-kil-t-tz-na-marshruti.xlsx",
+      "ext": ".xlsx",
+      "in_scope": false,
+      "skip_reason": "Route-level aggregate statistics only; contains vehicle counts per shift/peak, no specific vehicle records",
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "тролейбусні маршрути, кіль-ть Т",
+      "header_row": 0,
+      "data_starts_row": 2,
+      "layout": "section",
+      "record_grain": "one row per route",
+      "field_map": {},
+      "quirks": "Complex header with subheader row at index 0; all numeric columns represent aggregate vehicle allocations per route"
+    }
+  ],
+  "notes": "Files 1-3 contain specific vehicle records with route assignments. File 1 (buses) has actual license plates (Державний номер); files 2-3 (trams/trolleybuses) use registration numbers instead. File 4 is excluded as it provides only aggregate statistics. Region: Zhytomyr, Ukraine (KOATUU 18000000000)."
+}

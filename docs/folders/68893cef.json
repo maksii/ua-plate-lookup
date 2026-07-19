@@ -1,0 +1,56 @@
+{
+  "id8": "68893cef",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні маршрути перевезення",
+  "rel_path": "results/plates/Ковельська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [68893cef]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Specific vehicle details (plates, brands, models, capacities) serving city bus routes in Kovel",
+  "region_hint": "Ковельська",
+  "files": [
+    {
+      "rel": "vidomosti-pro-transportni-zasobi-iaki-obslugovuiut-pasazhirski-avtobusni-marshruti.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per route, multiple vehicles per row",
+      "field_map": {
+        "plate": "Марка, модель, державний номер, пасажиромісткість",
+        "brand": "Марка, модель, державний номер, пасажиромісткість",
+        "model": "Марка, модель, державний номер, пасажиромісткість",
+        "seats": "Марка, модель, державний номер, пасажиромісткість",
+        "route": "Назва маршруту"
+      },
+      "quirks": "4th column contains pipe-delimited (|) multiple vehicles; format within cell is 'Brand, Model, Plate, Capacity' where capacity often has multiple numbers (e.g. 21/40/39); requires parsing to extract individual vehicle records"
+    },
+    {
+      "rel": "vidomosti-pro-transportni-zasobi-iaki-obslugovuiut-pasazhirski-avtobusni-marshruti.xls",
+      "ext": ".xls",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlrd-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per route, multiple vehicles per row",
+      "field_map": {
+        "plate": "Марка, модель, державний номер, пасажиромісткість",
+        "brand": "Марка, модель, державний номер, пасажиромісткість",
+        "model": "Марка, модель, державний номер, пасажиромісткість",
+        "seats": "Марка, модель, державний номер, пасажиромісткість",
+        "route": "Назва маршруту"
+      },
+      "quirks": "4th column contains pipe-delimited (|) or comma-delimited multiple vehicles; format within cell is 'Brand, Model, Plate, Capacity' where capacity often has multiple numbers (e.g. 21/40/39); requires parsing to extract individual vehicle records; only Лист1 contains data, other sheets are empty"
+    }
+  ],
+  "notes": "Both files share identical schema and structure. CSV and XLS are alternative formats of the same dataset. Requires parsing logic to extract individual vehicle records from pipe-delimited data in the 4th column. Vehicle plates follow Ukrainian format (e.g., АС 5258 ВВ). Brand names are in Ukrainian transliterations (БАЗ, Volkswagen, Mercedes-Benz, IVECO, ПАЗ, etc.) and models use model codes (А079.14, LT 46, 609D, etc.)."
+}

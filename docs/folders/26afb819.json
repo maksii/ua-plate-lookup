@@ -1,0 +1,38 @@
+{
+  "id8": "26afb819",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Слобожанська селищна рада Дніпровського району Дніпропетровської облас/Відомості про транспортні засоби, які обслуговують пасажирські автобус [26afb819]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal passenger bus fleet with vehicle registration, brand, model, year, plate, route assignment, operator, and capacity",
+  "region_hint": "Dnipropetrovsk",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity"
+      },
+      "quirks": "19 columns total; mapped 9 car-specific fields. Other columns (uid, agencyId, status, dateFrom, dateUntil, capacity_seated, capacity_standing, wheelchairAccessible, isLowFloor, bikesAllowed) describe route assignment or vehicle amenities not in canonical schema; dateFrom/dateUntil represent route service validity period (2017-2042), not registration date."
+    }
+  ],
+  "notes": ""
+}

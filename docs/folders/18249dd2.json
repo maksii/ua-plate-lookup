@@ -1,0 +1,55 @@
+{
+  "id8": "18249dd2",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні маршрути",
+  "rel_path": "results/plates/Виконавчий комітет Білгород-Дністровської міської ради/Відомості про транспортні засоби, які обслуговують пасажирські автобус [18249dd2]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet vehicles serving passenger bus routes in Bilhorod-Dnistrovskyi; contains registration plates, vehicle make/model/year/color, fuel type, and passenger capacity",
+  "region_hint": "Білгород-Дністровська",
+  "files": [
+    {
+      "rel": "vehicles.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "excel-sheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "vin": "vehicle_vin",
+        "brand": "vehicle_brand",
+        "model": "vehicle_model",
+        "make_year": "vehicle_production_year",
+        "color": "vehicle_color",
+        "fuel": "fuel_type",
+        "seats": "owerall_passenger_capacity",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "vin and make_year are all null in sample data; 'owerall_passenger_capacity' is likely a typo for 'overall', represents total passenger capacity including standing; vehicle_type column contains code 700 (not a descriptive type) and is excluded from mapping"
+    },
+    {
+      "rel": "munstructure-022.xlsx",
+      "ext": ".xlsx",
+      "in_scope": false,
+      "skip_reason": "Data dictionary/schema definition file describing vehicles.xlsx structure; contains field metadata, not vehicle data",
+      "format": "excel-sheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "munStructure-022.csv",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per field definition",
+      "field_map": {},
+      "quirks": null
+    }
+  ],
+  "notes": "Two files: vehicles.xlsx contains actual vehicle records (in-scope); munstructure-022.xlsx is a data dictionary defining the schema for vehicles.xlsx (out-of-scope)"
+}

@@ -1,0 +1,28 @@
+{
+  "id8": "a50b047e",
+  "title": "2.66 Дані про накладені штрафи за порушення правил паркування транспортних засобів",
+  "rel_path": "results/plates/Вінницька міська рада/2.66 Дані про накладені штрафи за порушення правил паркування транспор [a50b047e]",
+  "in_scope": false,
+  "dataset_kind": "other",
+  "scope_reason": "Parking violation fines dataset; contains violation, fine, and location data but no vehicle identifiers (no plates, VINs, brands, models, colors, etc.) to link to specific cars.",
+  "region_hint": "Вінницька міська рада (Vinnytsia city)",
+  "files": [
+    {
+      "rel": "penalty.csv",
+      "ext": ".csv",
+      "in_scope": false,
+      "skip_reason": "No vehicle identifiers; contains only violation/fine/location metadata",
+      "format": "delimited-text",
+      "encoding": "ascii",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per parking violation fine",
+      "field_map": {},
+      "quirks": "Data row contains all null values; file is empty except header"
+    }
+  ],
+  "notes": "Single file dataset. No vehicle-specific columns present in source. File contains header with 29 columns (uid, dateTime, amountValue, currency, type, organizationName, organizationId, inspectorName, inspectorFamilyName, inspectorAdditionalName, inspectorId, evacuationAreaName, evacuationCarNum, evacuationOrganizationName, evacuationOrganizationId, CATUTTC, addressPostCode, addressAdminUnitL1-L4, addressPostName, addressThoroughfare, addressLocatorDesignator, addressLocatorBuilding, addressDescription, lat, lon) but no plate column. All data rows contain null values."
+}

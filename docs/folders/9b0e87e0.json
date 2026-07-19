@@ -1,0 +1,55 @@
+{
+  "id8": "9b0e87e0",
+  "title": "Інформація про транспортні засоби, що перебувають у розшуку у зв`язку з їх незаконним заволодінням",
+  "rel_path": "results/plates/Міністерство внутрішніх справ України/Інформація про транспортні засоби, що перебувають у розшуку у зв`язку [9b0e87e0]",
+  "in_scope": true,
+  "dataset_kind": "stolen",
+  "scope_reason": "Vehicles in search (wanted/stolen) — vehicle identifiers, type, colour, and seizure details for a vehicle lookup database",
+  "region_hint": "Ukraine",
+  "files": [
+    {
+      "rel": "carswanted.json",
+      "ext": ".json",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "json-array",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 0,
+      "layout": "flat",
+      "record_grain": "one object per wanted vehicle",
+      "field_map": {
+        "plate": "vehiclenumber",
+        "vin": "bodynumber",
+        "chassis_no": "chassisnumber",
+        "engine_no": "enginenumber",
+        "brand": "brandmodel",
+        "color": "color",
+        "kind": "cartype",
+        "seizure_date": "illegalseizuredate",
+        "organ_unit": "organunit",
+        "stolen": true
+      },
+      "quirks": "brandmodel field contains both brand and model as a single string (e.g. 'ЗАЗ-DAEWOO - Т 13110 ЗНГ'); will need parsing during ETL. chassisnumber and enginenumber are frequently empty strings. insertdate (data insertion timestamp) is not mapped as it's metadata, not vehicle data."
+    },
+    {
+      "rel": "carswanted-shema.json",
+      "ext": ".json",
+      "in_scope": false,
+      "skip_reason": "metadata schema definition, not vehicle data",
+      "format": "json-schema",
+      "encoding": "utf-8-sig",
+      "delimiter": null,
+      "sheet": null,
+      "header_row": null,
+      "data_starts_row": null,
+      "layout": null,
+      "record_grain": null,
+      "field_map": {},
+      "quirks": "This file contains the JSON Schema definition for carswanted.json; it is not actual vehicle records."
+    }
+  ],
+  "notes": "78,200 records of vehicles in search (stolen/wanted). The dataset is from the Ministry of Internal Affairs of Ukraine. Police unit names (organunit) are in Ukrainian and identify the police department that filed the wanted record."
+}

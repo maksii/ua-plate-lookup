@@ -1,0 +1,38 @@
+{
+  "id8": "a688e7f2",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Новодмитрівська сільська рада Золотоніського району Черкаської області/Відомості про транспортні засоби, які обслуговують пасажирські автобус [a688e7f2]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal vehicles serving passenger buses, trolleybuses and trams with registration, brand, model, plate, and capacity data",
+  "region_hint": "Черкаська (Cherkasy)",
+  "files": [
+    {
+      "rel": "vidomosti-pro-transportni-zasobi-iaki-obslugovuiut-pasazhirski-avtobusni-troleibusni-ta-tramvai.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity"
+      },
+      "quirks": "Data rows contain only dashes (placeholder/empty dataset); encoding has BOM marker"
+    }
+  ],
+  "notes": "Single CSV file with complete municipal fleet schema but no actual vehicle records"
+}

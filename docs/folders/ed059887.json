@@ -1,0 +1,159 @@
+{
+  "id8": "ed059887",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Комунальне підприємство _Тернівське житлово-комунальне підприємство_/Відомості про транспортні засоби, які обслуговують пасажирські автобус [ed059887]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet: vehicles serving public transport routes with brand, model, license plate, and passenger capacity data",
+  "region_hint": "Ternopil",
+  "files": [
+    {
+      "rel": "vidomosti-pro-marshrutki.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle on route",
+      "field_map": {
+        "route": "Маршрути",
+        "brand": "Марка і модель автобуса",
+        "plate": "Державний номер",
+        "seats": "Пасажиромісткість"
+      },
+      "quirks": "Column 'Марка і модель автобуса' combines brand and model (e.g., 'РУТА 25D'); parsing required to separate them"
+    },
+    {
+      "rel": "vidomosti-pro-marshrutki-na-01-07-22.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 2,
+      "data_starts_row": 3,
+      "layout": "section",
+      "record_grain": "one row per vehicle on route",
+      "field_map": {
+        "route": "Маршрути",
+        "brand": "Марка і модель автобуса",
+        "plate": "Державний номер",
+        "seats": "Пасажиромісткість"
+      },
+      "quirks": "Column 'Марка і модель автобуса' combines brand and model (e.g., 'РУТА 25D'); parsing required to separate them. Title section at rows 0-1 before header"
+    },
+    {
+      "rel": "vidomosti-pro-marshrutki-na-01-10-22.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 2,
+      "data_starts_row": 3,
+      "layout": "section",
+      "record_grain": "one row per vehicle on route",
+      "field_map": {
+        "route": "Маршрути",
+        "brand": "Марка і модель автобуса",
+        "plate": "Державний номер",
+        "seats": "Пасажиромісткість"
+      },
+      "quirks": "Column 'Марка і модель автобуса' combines brand and model (e.g., 'РУТА 25D'); parsing required to separate them. Title section at rows 0-1 before header"
+    },
+    {
+      "rel": "vidomosti-pro-marshrutki-na-01-01-23.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 2,
+      "data_starts_row": 3,
+      "layout": "section",
+      "record_grain": "one row per vehicle on route",
+      "field_map": {
+        "route": "Маршрути",
+        "brand": "Марка і модель автобуса",
+        "plate": "Державний номер",
+        "seats": "Пасажиромісткість"
+      },
+      "quirks": "Column 'Марка і модель автобуса' combines brand and model (e.g., 'РУТА 25D'); parsing required to separate them. Title section at rows 0-1 before header"
+    },
+    {
+      "rel": "vidomosti-pro-marshrutki-na-01-01-23-2.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 2,
+      "data_starts_row": 3,
+      "layout": "section",
+      "record_grain": "one row per vehicle on route",
+      "field_map": {
+        "route": "Маршрути",
+        "brand": "Марка і модель автобуса",
+        "plate": "Державний номер",
+        "seats": "Пасажиромісткість"
+      },
+      "quirks": "Column 'Марка і модель автобуса' combines brand and model (e.g., 'РУТА 25D'); parsing required to separate them. Title section at rows 0-1 before header"
+    },
+    {
+      "rel": "vidomosti-pro-marshrutki-na-01-04-23.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 2,
+      "data_starts_row": 3,
+      "layout": "section",
+      "record_grain": "one row per vehicle on route",
+      "field_map": {
+        "route": "Маршрути",
+        "brand": "Марка і модель автобуса",
+        "plate": "Державний номер",
+        "seats": "Пасажиромісткість"
+      },
+      "quirks": "Column 'Марка і модель автобуса' combines brand and model (e.g., 'РУТА 25D'); parsing required to separate them. Title section at rows 0-1 before header"
+    },
+    {
+      "rel": "vidomosti-pro-marshrutki-na-01-04-23-2.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 2,
+      "data_starts_row": 3,
+      "layout": "section",
+      "record_grain": "one row per vehicle on route",
+      "field_map": {
+        "route": "Маршрути",
+        "brand": "Марка і модель автобуса",
+        "plate": "Державний номер",
+        "seats": "Пасажиромісткість"
+      },
+      "quirks": "Column 'Марка і модель автобуса' combines brand and model (e.g., 'РУТА 25D'); parsing required to separate them. Title section at rows 0-1 before header"
+    }
+  ],
+  "notes": "All 7 files share identical schema and field mapping. First file (vidomosti-pro-marshrutki.xlsx) has flat layout with header at row 0; remaining 6 files have section layout with title at rows 0-1 and header at row 2. Columns 'Найменування, адреса перевізника' (carrier name/address) and 'Кількість транспортних засобів на маршруті' (vehicle count per route) are dropped as out of scope"
+}

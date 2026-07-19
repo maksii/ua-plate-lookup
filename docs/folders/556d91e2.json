@@ -1,0 +1,61 @@
+{
+  "id8": "556d91e2",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Броварська міська рада Броварського району Київської області/Відомості про транспортні засоби, які обслуговують пасажирські автобус [556d91e2]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal bus fleet of Brovary with vehicle plates, VINs, models, years, operators, routes, and passenger capacities",
+  "region_hint": "Броварськ, Київська область",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity"
+      },
+      "quirks": "Contains capacity breakdown columns (capacity_seated, capacity_standing) and accessibility features (wheelchairAccessible, isLowFloor); bodyType is always 'автобус'"
+    },
+    {
+      "rel": "vehicles-2024.json",
+      "ext": ".json",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "json",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": null,
+      "header_row": null,
+      "data_starts_row": null,
+      "layout": "flat",
+      "record_grain": "one object per vehicle in array",
+      "field_map": {
+        "plate": "vehicle_number",
+        "brand": "vehicle_brand",
+        "make_year": "year_of_vehicle",
+        "operator": "agency_name",
+        "route": "route_id",
+        "seats": "passenger_capacity"
+      },
+      "quirks": "vehicle_brand field combines brand and model (e.g., 'РУТА 22'); array is nested under root key '25pas transport2024 4 (2) xlsx'"
+    }
+  ],
+  "notes": "Both files contain the same municipal vehicle fleet; CSV has richer schema with separate brand/model fields and detailed capacity breakdown; JSON has combined brand/model field and aggregated passenger capacity"
+}

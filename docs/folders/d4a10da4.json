@@ -1,0 +1,19 @@
+{
+ "id8": "d4a10da4",
+ "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+ "rel_path": "results/plates/Виконавчий комітет Криворізької міської ради/Відомості про транспортні засоби, які обслуговують пасажирські автобус [d4a10da4]",
+ "in_scope": true,
+ "dataset_kind": "municipal_fleet",
+ "scope_reason": "Автобус sheet carries per-vehicle plates (Державний номер) beside the route table; Тролейбус/Трамвай sheets are inventory-number rosters only",
+ "region_hint": "Крривий Ріг",
+ "files": [
+  {
+   "rel": "1-vidomosti-pro-transportni-zasobi.xls",
+   "ext": ".xls",
+   "in_scope": true,
+   "sheet": "Автобус",
+   "skip_reason": null
+  }
+ ],
+ "notes": "One XLS file with three sheets (Автобус, Тролейбус, Трамвай). Only Автобус sheet contains license plates (Державний номер) and carrier/operator data. Trolleybus and Tram sheets contain inventory numbers and capacity data but no plates. All sheets provide model and capacity information suitable for fleet characterization."
+}

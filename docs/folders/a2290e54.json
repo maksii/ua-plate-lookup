@@ -1,0 +1,33 @@
+{
+  "id8": "a2290e54",
+  "title": "Відомості про транспортні засоби (ТОВ \"Ірпінське АТП 13250\")",
+  "rel_path": "results/plates/Ірпінська міська рада/Відомості про транспортні засоби (ТОВ _Ірпінське АТП 13250_) [a2290e54]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal bus fleet vehicles with license plates, brand/model, and passenger capacity",
+  "region_hint": "Ірпінськ",
+  "files": [
+    {
+      "rel": "vidomosti-pro-transportni-zasobi.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Аркуш1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Державний номер",
+        "brand": "Марка, модель",
+        "model": "Марка, модель",
+        "seats": "Пасажиромісткість"
+      },
+      "quirks": "Column 'Марка, модель' combines brand and model separated by space; both canonical fields map to same source column"
+    }
+  ],
+  "notes": null
+}

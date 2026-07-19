@@ -1,0 +1,154 @@
+{
+ "id8": "a14945df",
+ "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+ "rel_path": "results/plates/Лубенська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [a14945df]",
+ "in_scope": true,
+ "dataset_kind": "municipal_fleet",
+ "scope_reason": "Municipal vehicles serving passenger bus routes for Lubenske city; contains license plates, brands, models, seating capacity, routes, operators",
+ "region_hint": "Лубенськ",
+ "files": [
+  {
+   "rel": "vehicles.csv",
+   "ext": ".csv",
+   "in_scope": false,
+   "skip_reason": "header truncated (starts at 'model'); no vehicleNumber/plate column",
+   "format": "delimited-text",
+   "encoding": "utf_8",
+   "delimiter": ",",
+   "sheet": null,
+   "header_row": 0,
+   "data_starts_row": 1,
+   "layout": "flat",
+   "record_grain": "one row per vehicle",
+   "field_map": {},
+   "quirks": "Column 'model' contains license plates and bus identifiers, not actual model names; status field indicates usage state"
+  },
+  {
+   "rel": "vidomosti-pro-tz-zagalni.xlsx",
+   "ext": ".xlsx",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "xlsx-workbook",
+   "encoding": "utf_8",
+   "delimiter": null,
+   "sheet": "Лист2",
+   "header_row": 0,
+   "data_starts_row": 2,
+   "layout": "section",
+   "record_grain": "one row per vehicle, grouped by route",
+   "field_map": {
+    "plate": "Державний номер транспортного засобу",
+    "model": "Марка та модель транспортних засобів",
+    "route": "№ маршруту",
+    "seats": "Загальна пасажиро-місткість транспортного засобу"
+   },
+   "quirks": "Title row above header; nested structure with routes and sub-vehicles; brand and model are combined in single column"
+  },
+  {
+   "rel": "vidomosti-pro-transportni-zasobi.xlsx",
+   "ext": ".xlsx",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "xlsx-workbook",
+   "encoding": "utf_8",
+   "delimiter": null,
+   "sheet": "Лист2",
+   "header_row": 0,
+   "data_starts_row": 2,
+   "layout": "section",
+   "record_grain": "one row per vehicle, grouped by route",
+   "field_map": {
+    "plate": "Державний номер транспортного засобу",
+    "model": "Марка та модель транспортних засобів",
+    "route": "№ маршруту",
+    "seats": "Загальна пасажиро-місткість транспортного засобу"
+   },
+   "quirks": "Same schema as vidomosti-pro-tz-zagalni.xlsx"
+  },
+  {
+   "rel": "vidomosti-pro-transportni-zasobi-2.xlsx",
+   "ext": ".xlsx",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "xlsx-workbook",
+   "encoding": "utf_8",
+   "delimiter": null,
+   "sheet": "Лист2",
+   "header_row": 0,
+   "data_starts_row": 2,
+   "layout": "section",
+   "record_grain": "one row per vehicle, grouped by route",
+   "field_map": {
+    "plate": "Державний номер транспортного засобу",
+    "model": "Марка та модель транспортних засобів",
+    "route": "№ маршруту",
+    "seats": "Загальна пасажиро-місткість транспортного засобу"
+   },
+   "quirks": "Same schema as vidomosti-pro-tz-zagalni.xlsx"
+  },
+  {
+   "rel": "vidomosti-pro-transportni-zasobi-3.xlsx",
+   "ext": ".xlsx",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "xlsx-workbook",
+   "encoding": "utf_8",
+   "delimiter": null,
+   "sheet": "Лист2",
+   "header_row": 0,
+   "data_starts_row": 2,
+   "layout": "section",
+   "record_grain": "one row per vehicle, grouped by route",
+   "field_map": {
+    "plate": "Державний номер транспортного засобу",
+    "model": "Марка та модель транспортних засобів",
+    "route": "№ маршруту",
+    "seats": "Загальна пасажиро-місткість транспортного засобу"
+   },
+   "quirks": "Same schema as vidomosti-pro-tz-zagalni.xlsx"
+  },
+  {
+   "rel": "vidomosti-pro-transportni-zasobi-4.xlsx",
+   "ext": ".xlsx",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "xlsx-workbook",
+   "encoding": "utf_8",
+   "delimiter": null,
+   "sheet": "Лист2",
+   "header_row": 0,
+   "data_starts_row": 2,
+   "layout": "section",
+   "record_grain": "one row per vehicle, grouped by route",
+   "field_map": {
+    "plate": "Державний номер транспортного засобу",
+    "model": "Марка та модель транспортних засобів",
+    "route": "№ маршруту",
+    "seats": "Загальна пасажиро-місткість транспортного засобу"
+   },
+   "quirks": "Same schema as vidomosti-pro-tz-zagalni.xlsx"
+  },
+  {
+   "rel": "vidomosti-pro-transportni-zasobi-za-4-kv-2024-fakt.xlsx",
+   "ext": ".xlsx",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "xlsx-workbook",
+   "encoding": "utf_8",
+   "delimiter": null,
+   "sheet": "Лист2",
+   "header_row": 0,
+   "data_starts_row": 2,
+   "layout": "section",
+   "record_grain": "one row per vehicle, grouped by route",
+   "field_map": {
+    "plate": "Державний номер транспортного засобу",
+    "model": "Марка та модель транспортних засобів",
+    "route": "№ маршруту",
+    "seats": "Загальна пасажиро-місткість транспортного засобу"
+   },
+   "quirks": "Same schema as vidomosti-pro-tz-zagalni.xlsx; labeled as 4th quarter 2024 fact data"
+  }
+ ],
+ "notes": "All 6 XLSX files share identical schema; sampled and fully mapped first one, then reused for remaining 5 with note. CSV has different structure with separate columns. Total 7 files, all in scope."
+}

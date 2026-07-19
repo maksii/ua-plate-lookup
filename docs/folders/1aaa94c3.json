@@ -1,0 +1,38 @@
+{
+  "id8": "1aaa94c3",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення (марка, модель, державний номер, пасажиромісткість)",
+  "rel_path": "results/plates/Хмельницька міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [1aaa94c3]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet data for passenger transport vehicles (buses, trolleybuses, trams) with vehicle make/model, license plates, VIN, operator, routes, and passenger capacity",
+  "region_hint": "Хмельницька міська рада",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity"
+      },
+      "quirks": "year is decimal format (e.g., 2006.0); dateUntil field is always empty; uid field contains route IDs but is denormalized (dropped); capacity_seated/capacity_standing are sub-components of capacity and not mapped separately; accessibility and features fields (wheelchairAccessible, isLowFloor, bikesAllowed) are operational attributes not mapped as they don't describe the physical vehicle"
+    }
+  ],
+  "notes": "Single CSV file with 19 columns; one vehicle per row. Records span multiple municipal routes run by private carrier ФОП Мішин О.В."
+}

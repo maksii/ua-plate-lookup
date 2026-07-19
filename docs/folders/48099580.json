@@ -1,0 +1,49 @@
+{
+  "id8": "48099580",
+  "title": "Перелік об'єктів комунальної власності КП _СМУ_",
+  "rel_path": "results/plates/Дрогобицька міська рада/Перелік об'єктів комунальної власності КП _СМУ_ [48099580]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal transport vehicles owned by Drohobych city utility company, with vehicle type, model, license plate, and year of manufacture",
+  "region_hint": "Дрогобицька міська рада",
+  "files": [
+    {
+      "rel": "СМУ Транспортні засоби .xls",
+      "ext": ".xls",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "cp1251",
+      "delimiter": null,
+      "sheet": "СМУ транспортні засоби",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "kind": "Характеристика об'єкта",
+        "model": "Модель",
+        "plate": "Номер",
+        "make_year": "Рік випуску (будівництва)"
+      },
+      "quirks": "License plates in 'Номер' field appear in format д.н. XXXX or ВС XXXX with potential spacing inconsistencies; some vehicles lack license plates (NaN); some vehicles lack model names (NaN)"
+    },
+    {
+      "rel": "СМУ Об'єкти комунальної власності.xls",
+      "ext": ".xls",
+      "in_scope": false,
+      "skip_reason": "Contains buildings and infrastructure structures (admin building, warehouses, boiler room, fences, etc.), not specific vehicles",
+      "format": "spreadsheet",
+      "encoding": "cp1251",
+      "delimiter": null,
+      "sheet": "СМУ комунальні об'єкти",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per property object",
+      "field_map": {},
+      "quirks": null
+    }
+  ],
+  "notes": "Dataset contains two separate sheets: one tracking specific transport vehicles (vehicles file is in-scope and mapped), the other tracking general communal property assets like buildings (out-of-scope). Only vehicles file contributes to database."
+}

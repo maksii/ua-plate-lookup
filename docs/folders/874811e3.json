@@ -1,0 +1,90 @@
+{
+  "id8": "874811e3",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Яремчанська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [874811e3]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal vehicles (buses and minibuses) serving passenger transit routes with vehicle specifications, capacity, and route assignment",
+  "region_hint": "Яремчанська (Yarmeche)",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "route": "routeId",
+        "oper_date": "dateFrom",
+        "seats": "capacity"
+      },
+      "quirks": "String 'null' means missing value. agencyName and agencyId are dropped (contain person identifiers). Other capacity variants (capacity_seated, capacity_standing) and amenity flags (wheelchairAccessible, isLowFloor, bikesAllowed) are not vehicle-specific attributes."
+    },
+    {
+      "rel": "vehicles-2.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "route": "routeId",
+        "oper_date": "dateFrom",
+        "seats": "capacity"
+      },
+      "quirks": "String 'null' means missing value. agencyName and agencyId are dropped (contain person identifiers). Other capacity variants (capacity_seated, capacity_standing) and amenity flags (wheelchairAccessible, isLowFloor, bikesAllowed) are not vehicle-specific attributes."
+    },
+    {
+      "rel": "vehicles-3.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "route": "routeId",
+        "oper_date": "dateFrom",
+        "seats": "capacity"
+      },
+      "quirks": "String 'null' means missing value. agencyName and agencyId are dropped (contain person identifiers). Other capacity variants (capacity_seated, capacity_standing) and amenity flags (wheelchairAccessible, isLowFloor, bikesAllowed) are not vehicle-specific attributes."
+    }
+  ],
+  "notes": "All three CSV files share an identical schema. No separate parsing needed; the same field_map applies to all. The dataset contains municipal vehicles operated by private contractors (indicated by person names in agencyName field, which are dropped per data policy)."
+}

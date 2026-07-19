@@ -1,0 +1,32 @@
+{
+  "id8": "aba02e74",
+  "title": "2.22. Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Вінницька міська рада/2.22. Відомості про транспортні засоби, які обслуговують пасажирські а [aba02e74]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "License plates and operational data for municipal transit vehicles serving bus, trolleybus, and tram routes",
+  "region_hint": "Вінницька",
+  "files": [
+    {
+      "rel": "2.22.-vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "cp1251",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "agency_id field (operator identifier) is not mapped as it is not car-specific; Ukrainian header row with field descriptions"
+    }
+  ],
+  "notes": "Single file with municipal transit fleet data. Focuses on vehicle identification (plates), operator name, and route assignment."
+}

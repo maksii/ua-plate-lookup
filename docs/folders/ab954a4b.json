@@ -1,0 +1,64 @@
+{
+  "id8": "ab954a4b",
+  "title": "Міські пасажирські перевезення",
+  "rel_path": "results/plates/Ладижинська міська рада/Міські пасажирські перевезення [ab954a4b]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal bus fleet with vehicle registration data (plates, capacities, routes)",
+  "region_hint": "Ладижин, Вінницька область",
+  "files": [
+    {
+      "rel": "transportni_zasobi-2021.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle instance",
+      "field_map": {
+        "plate": "Державний номер",
+        "seats": "Пасажиромісткість",
+        "route": "Назва маршруту"
+      },
+      "quirks": "Route name repeats in merged cells for multi-vehicle routes; column 'Кількість транспортних засобів' (vehicle count) is informational only; plates contain occasional trailing spaces"
+    },
+    {
+      "rel": "rozklad_ruhu-2021.xlsx",
+      "ext": ".xlsx",
+      "in_scope": false,
+      "skip_reason": "Contains route schedules and departure times only; no vehicle-specific data",
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": null,
+      "field_map": {},
+      "quirks": null
+    },
+    {
+      "rel": "perelik-pereviznikiv-2021.xlsx",
+      "ext": ".xlsx",
+      "in_scope": false,
+      "skip_reason": "Contains personal operator names (ФОП + person name); personal names explicitly out of scope per spec",
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": null,
+      "field_map": {},
+      "quirks": null
+    }
+  ],
+  "notes": "Only transportni_zasobi-2021.xlsx is vehicle-focused, mapping 19 buses across 6 municipal routes with plate numbers and 42-passenger capacity standard. Other files provide operational context (schedules, operator assignments) but lack vehicle-specific data or contain personal names per exclusion rule."
+}

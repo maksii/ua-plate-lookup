@@ -1,0 +1,52 @@
+{
+  "id8": "e2da4ef9",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні маршрути перевезення",
+  "rel_path": "results/plates/Городоцька міська рада Львівської області/Відомості про транспортні засоби, які обслуговують пасажирські автобус [e2da4ef9]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Vehicles serving municipal passenger bus routes; contains plates, vehicle makes, operators, and route assignments",
+  "region_hint": "Львівська область",
+  "files": [
+    {
+      "rel": "avtobusi.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Автобуси",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Номерний знак",
+        "brand": "Марка Автобуса",
+        "operator": "Перевізник"
+      },
+      "quirks": "Only 3 columns contain data; operator field contains carrier/business entity identifier (ФО-П name)"
+    },
+    {
+      "rel": "transportni-zasobi-pereviznika.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Номерний знак",
+        "operator": "Назва перевізника",
+        "route": "Номер маршруту"
+      },
+      "quirks": null
+    }
+  ],
+  "notes": "Two complementary files describing the same vehicle fleet: avtobusi.xlsx provides vehicle make, while transportni-zasobi-pereviznika.xlsx provides detailed routing and operator assignment. Both use plate number as key identifier."
+}

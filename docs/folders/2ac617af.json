@@ -1,0 +1,39 @@
+{
+  "id8": "2ac617af",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Гребінківська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [2ac617af]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Specific vehicles (plate, VIN, make, model, year, operator, route, capacity) operating municipal transit routes",
+  "region_hint": "Гребінківська (Hrebinkivska), Полтава Oblast",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle-route assignment",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity",
+        "oper_date": "dateFrom"
+      },
+      "quirks": "Plate may have trailing spaces; VIN field contains internal uid, not real chassis number; vehicles appear multiple times (once per route); empty rows at end of file; dateUntil (end of route assignment) not mapped"
+    }
+  ],
+  "notes": "Single CSV file with 19 columns; 9 columns mapped to canonical fields; 10 columns dropped (status, capacity breakdowns, accessibility/features, agency IDs, dateUntil). Dataset covers 979 bytes, appears to be ~4 active vehicles on multiple routes operated by ФОП (individual operator). No registration dates (oper_date is route assignment start date, not formal registration operation)."
+}

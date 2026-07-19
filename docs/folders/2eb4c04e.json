@@ -1,0 +1,32 @@
+{
+  "id8": "2eb4c04e",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Кам'янська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [2eb4c04e]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet information for bus routes: vehicle plates, operators, and routes",
+  "region_hint": "Кам'янська",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "operator": "agencyName",
+        "route": "routeId"
+      },
+      "quirks": "plates follow Ukrainian format (АЕ0446АF); agencyId present but organizational metadata only, omitted from field_map"
+    }
+  ],
+  "notes": null
+}

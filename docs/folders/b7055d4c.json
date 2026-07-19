@@ -1,0 +1,34 @@
+{
+  "id8": "b7055d4c",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Виконавчий комітет Прилуцької міської ради/Відомості про транспортні засоби, які обслуговують пасажирські автобус [b7055d4c]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal bus fleet data with vehicle registration, brand, license plate, capacity, and manufacture year for passenger bus routes in Pryluky, Ukraine.",
+  "region_hint": "Прилуки",
+  "files": [
+    {
+      "rel": "vidomosti-pro-transportni-zasobi-iaki-obslugovuiut-pasazhirski-avtobusni-marshruti-perevezennia.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Державний номер",
+        "brand": "Марка автобусу",
+        "make_year": "Рік випуску",
+        "seats": "Пасажиромісткість",
+        "route": "№ маршруту"
+      },
+      "quirks": "Route name column 'Назва маршруту' is descriptive and dropped; vehicle-specific data only preserved."
+    }
+  ],
+  "notes": "Single XLSX file with 1 sheet containing municipal bus fleet data. Route column included as it identifies which route each vehicle serves (municipal operation context)."
+}

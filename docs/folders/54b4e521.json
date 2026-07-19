@@ -1,0 +1,60 @@
+{
+ "id8": "54b4e521",
+ "title": "Перелік об'єктів комунальної власності Підкамінської селищної ради",
+ "rel_path": "results/plates/Львівська обласна державна адміністрація/Перелік об'єктів комунальної власності Підкамінської селищної ради [54b4e521]",
+ "in_scope": true,
+ "dataset_kind": "municipal_fleet",
+ "scope_reason": "Municipal vehicle fleet with VIN, brand, model, year; no license plates available",
+ "region_hint": "Львівська (Lviv)",
+ "files": [
+  {
+   "rel": "movableproperty.csv",
+   "ext": ".csv",
+   "in_scope": false,
+   "skip_reason": "communal movable-property inventory (VIN only, no plate); not plate-lookup-able",
+   "format": "delimited-text",
+   "encoding": "utf-8",
+   "delimiter": ",",
+   "sheet": null,
+   "header_row": 0,
+   "data_starts_row": 1,
+   "layout": "flat",
+   "record_grain": "one row per vehicle",
+   "field_map": {},
+   "quirks": "serialNum values appear to be VIN/chassis numbers; title column contains only 'автомобіль' (car); financial columns (primaryValueAmount, amortizationValueAmount, bookValueAmount) are out of scope"
+  },
+  {
+   "rel": "parels.csv",
+   "ext": ".csv",
+   "in_scope": false,
+   "skip_reason": "Land parcels/property plot data, not vehicles",
+   "format": "delimited-text",
+   "encoding": "utf-8",
+   "delimiter": ",",
+   "sheet": null,
+   "header_row": 0,
+   "data_starts_row": 1,
+   "layout": "flat",
+   "record_grain": "one row per parcel",
+   "field_map": {},
+   "quirks": null
+  },
+  {
+   "rel": "buildings.csv",
+   "ext": ".csv",
+   "in_scope": false,
+   "skip_reason": "Building/structure data, not vehicles",
+   "format": "delimited-text",
+   "encoding": "utf-8",
+   "delimiter": ",",
+   "sheet": null,
+   "header_row": 0,
+   "data_starts_row": 1,
+   "layout": "flat",
+   "record_grain": "one row per building",
+   "field_map": {},
+   "quirks": null
+  }
+ ],
+ "notes": "Dataset is a municipal asset inventory with 3 resources: vehicles (in-scope), land parcels (out-of-scope), and buildings (out-of-scope). Only movableproperty.csv contains vehicle-specific data."
+}

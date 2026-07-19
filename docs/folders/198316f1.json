@@ -1,0 +1,32 @@
+{
+  "id8": "198316f1",
+  "title": "Дані про спецтехніки, що використовується для надання комунальних послуг, благоустрою, здійснення будівельних та ремонтних робіт",
+  "rel_path": "results/plates/Мукачівське міське комунальне підприємство _Центр контролю за тваринам/Дані про спецтехніки, що використовується для надання комунальних посл [198316f1]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal equipment registry with vehicle license plates and basic identification data",
+  "region_hint": "Мукачівське",
+  "files": [
+    {
+      "rel": "transportni-zasobi-mmkptsentr-kontroliu-za-tvarinami.ods",
+      "ext": ".ods",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "odf-spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Sheet1",
+      "header_row": 1,
+      "data_starts_row": 2,
+      "layout": "section",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Державний номер",
+        "brand": "Тип, марка і модель техніки",
+        "model": "Тип, марка і модель техніки"
+      },
+      "quirks": "Row 0 is title row. Brand and model are in a single combined field (e.g., 'Богдан В-2312110'); ETL must parse to separate. Only 1 vehicle record present."
+    }
+  ],
+  "notes": "Minimal dataset with single vehicle entry for municipal service equipment."
+}

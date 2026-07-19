@@ -1,0 +1,32 @@
+{
+  "id8": "ea254450",
+  "title": "Дані про транспортні засоби, які обслуговують пасажирські маршрути пер",
+  "rel_path": "results/plates/Малинська міська рада/Дані про транспортні засоби, які обслуговують пасажирські маршрути пер [ea254450]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal vehicles serving passenger transport routes with operator and route assignments",
+  "region_hint": "Малинськ",
+  "files": [
+    {
+      "rel": "perelik-transportnikh-zasobiv-24.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "vehicles",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Номерний знак",
+        "operator": "Назва перевізника",
+        "route": "Номер маршруту"
+      },
+      "quirks": "agency_id column (Ідентифікатор перевізника) not mapped; operator names include ФОП (private entrepreneur) designation; person_type implied as P for all records"
+    }
+  ],
+  "notes": "Single file with 4 columns; 3 canonical fields mapped (plate, operator, route); 1 field dropped (agency_id not a vehicle attribute)"
+}

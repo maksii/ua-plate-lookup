@@ -1,0 +1,33 @@
+{
+  "id8": "ef201de6",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Ірпінська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [ef201de6]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "List of specific vehicles serving municipal passenger bus/trolleybus/tram routes with plate, brand/model, vehicle type, and passenger capacity",
+  "region_hint": "Ірпінськ",
+  "files": [
+    {
+      "rel": "vidomist-pro-tz.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Реєстраційний номер транспортного засобу",
+        "brand": "Марка,  модель транспортного засобу",
+        "kind": "Тип ТЗ",
+        "seats": "Пасажиромісткість автотранспортного засобу"
+      },
+      "quirks": "Brand and model are combined in single column (format: 'Brand Model', e.g. 'БОГДАН А-091'). Sequence number column (№ з/п) is not mapped. All vehicles in this dataset are autobuses (автобус)."
+    }
+  ],
+  "notes": "Single file with 13 vehicles documented. All records are municipal fleet vehicles serving passenger routes in Irpin (Ірпінськ)."
+}

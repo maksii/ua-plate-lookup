@@ -1,0 +1,33 @@
+{
+  "id8": "a7819432",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Львівська обласна державна адміністрація/Відомості про транспортні засоби, які обслуговують пасажирські автобус [a7819432]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Specific municipal fleet vehicles (buses) with license plate, brand, model, and passenger capacity",
+  "region_hint": "Львівська",
+  "files": [
+    {
+      "rel": "vehicles01.10.24.xlsx-1.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "brand": "Car brand",
+        "model": "Car model",
+        "plate": "State number",
+        "seats": "Passenger capacity"
+      },
+      "quirks": "State number has trailing spaces; routes included but not mapped to specific cars"
+    }
+  ],
+  "notes": "Dataset contains 1 CSV file with 49+ municipal fleet vehicles serving routes in Lviv region. Route information maps to 'route' canonical but not consistently structured in data."
+}

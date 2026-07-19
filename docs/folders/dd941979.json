@@ -1,0 +1,34 @@
+{
+  "id8": "dd941979",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Управління житлово-комунального господарства Козятинської міської ради/Відомості про транспортні засоби, які обслуговують пасажирські автобус [dd941979]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal bus fleet with specific vehicle information (brand, model, license plate, passenger capacity) grouped by route",
+  "region_hint": "Козятин",
+  "files": [
+    {
+      "rel": "kniga1.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx-workbook",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 0,
+      "layout": "section",
+      "record_grain": "one row per vehicle; grouped by route",
+      "field_map": {
+        "route": "A",
+        "brand": "C",
+        "model": "D",
+        "plate": "E",
+        "seats": "F"
+      },
+      "quirks": "No header row; Column A (route №) and Column B (vehicle count per route) appear only for first vehicle in each group; Column B contains aggregate count (dropped); Section-grouped layout with implicit grouping by route"
+    }
+  ],
+  "notes": "Single xlsx workbook with one active sheet (Лист1); 7 rows total; vehicles grouped by municipal bus route with route number and vehicle count appearing only at group start; other sheets (Лист2, Лист3) are empty"
+}

@@ -1,0 +1,35 @@
+{
+  "id8": "95749a7e",
+  "title": "Інформація про автобусні маршрути Коломийської міської об_єднаної тери",
+  "rel_path": "results/plates/Коломийська міська рада/Інформація про автобусні маршрути Коломийської міської об_єднаної тери [95749a7e]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "municipal bus fleet data with vehicle registration plates, brands/models, capacity, and operator information",
+  "region_hint": "Коломия (Kolomyia), Ivano-Frankivsk Oblast",
+  "files": [
+    {
+      "rel": "transport_kolomuya-01.09.2021.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "transport_kolomuya",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per route-operator combination, with multiple vehicles listed",
+      "field_map": {
+        "plate": "Registration number_tranportnyh_zasobiv",
+        "brand": "Model/Marka_tranportnyh_zasobiv",
+        "seats": "kilkist_mist",
+        "operator": "pereviznyk",
+        "person_type": "pereviznyk",
+        "route": "name"
+      },
+      "quirks": "Multiple vehicles per row: plates, brands, and capacities are concatenated and separated by comma-space or slash. Column 'pereviznyk' contains ФОП (legal entity) names indicating person_type=J. Plates may have leading/trailing spaces. Route names are numeric with optional suffix (№2, №2А). Out-of-scope columns include: adresa_pereviznyka (operator address), vartistb_proizdu (tariffs), stop names, and schedule times."
+    }
+  ],
+  "notes": "Single XLSX file with 1 sheet; all vehicle-specific data mapped. Regional context: Kolomyia city council (Коломийська міська рада) municipal transport data."
+}

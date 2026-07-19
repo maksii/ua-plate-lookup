@@ -1,0 +1,35 @@
+{
+  "id8": "95da4c7d",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Трускавецька міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [95da4c7d]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Information about specific passenger bus vehicles serving municipal routes in Truskavets city",
+  "region_hint": "Трускавець, Львівська область",
+  "files": [
+    {
+      "rel": "informatsiia-pro-avtobusi.xls",
+      "ext": ".xls",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xls",
+      "encoding": null,
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 2,
+      "data_starts_row": 3,
+      "layout": "section",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "operator": "Претендент - перевізник",
+        "route": "Номер автобусного маршруту",
+        "brand": "Марка і модель автобуса",
+        "plate": "Державний реєстрацій-ний номер",
+        "make_year": "Рік випуску/ дата першої реєстрації \n(за наявності такої відмітки у свідоцтві про реєстрацію)\n",
+        "seats": "Пасажиро-місткість (загальна пасажиро-місткість/ кількість місць для сидіння пасажирів)"
+      },
+      "quirks": "Brand and model are concatenated in one column (e.g., 'I-VAN A07A1-30'); Year field contains both year and first registration date separated by forward slash (e.g., '2008/08.12.2011'); Operator (carrier) name appears only once per group, subsequent vehicle rows are blank; Passenger capacity may be shown as 'total/seating' or 'total-seating' (e.g., '39/25' or '39-25'); Column 7 contains only proof of registration certificate info, not mapped to any canonical field"
+    }
+  ],
+  "notes": "Single file dataset with one sheet containing vehicle data (Лист1); sheets Лист2 and Лист3 are empty; form structure shows title and empty row above headers; vehicles are grouped by carrier/operator"
+}

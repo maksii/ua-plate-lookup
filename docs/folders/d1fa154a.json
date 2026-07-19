@@ -1,0 +1,58 @@
+{
+  "id8": "d1fa154a",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Відділ транспорту Ужгородської міської ради/Відомості про транспортні засоби, які обслуговують пасажирські автобус [d1fa154a]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Specific vehicles serving municipal bus/trolleybus/tram routes with license plates, makes, models, and passenger capacity",
+  "region_hint": "Ужгород",
+  "files": [
+    {
+      "rel": "vehicles-1.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "spreadsheet",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "brand": "vehicle_brand",
+        "model": "vehicle_model",
+        "seats": "overall_passenger_capacity",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "string 'null' means missing; accessibility column contains TRUE/null values but is not vehicle-identifying"
+    },
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "brand": "vehicle_brand",
+        "model": "vehicle_model",
+        "seats": "overall_passenger_capacity",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "string 'null' means missing; BOM marker in first column; accessibility column contains TRUE/null values but is not vehicle-identifying"
+    }
+  ],
+  "notes": "Both files share identical schema. XLSX is native format, CSV is likely export. One entry per vehicle per route assignment."
+}

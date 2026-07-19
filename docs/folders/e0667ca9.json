@@ -1,0 +1,35 @@
+{
+  "id8": "e0667ca9",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Тетіївська міська рада та її виконавчі органи/Відомості про транспортні засоби, які обслуговують пасажирські автобус [e0667ca9]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet vehicles (buses, trolleybuses, trams) with plate, brand, model, and passenger capacity per route",
+  "region_hint": "Tetiyivsk",
+  "files": [
+    {
+      "rel": "30-vidomosti-pro-transportni-zasobi-iaki-obslugovuiut-pasazhirski-avtobusni.xls",
+      "ext": ".xls",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 3,
+      "data_starts_row": 4,
+      "layout": "flat",
+      "record_grain": "one row per vehicle or aggregate per route",
+      "field_map": {
+        "route": "№ маршруту",
+        "kind": "Клас",
+        "seats": "Пасажиромісткість, пас",
+        "plate": "Державний номер",
+        "brand": "Марка",
+        "model": "Модель"
+      },
+      "quirks": "Excel sheet with title row at row 1 (merged cell spanning columns B-I), empty row at 0-2, header at row 3. First column (A) is empty (nan). Data shows 'не застосовується' (not applicable) for plate, brand, model fields in current sample rows, suggesting either placeholder data or summary-level aggregation. Passenger capacity formatted as descriptive text (e.g., 'А-не більше 22 пасажирів') rather than numeric values."
+    }
+  ],
+  "notes": "Single XLS file containing municipal fleet vehicle information for routes. Title clearly specifies this dataset should include vehicle plate (державний номер), brand (марка), model (модель), and passenger capacity (пасажиромісткість), making it suitable for vehicle-lookup database ingestion despite current data rows showing 'не застосовується'."
+}

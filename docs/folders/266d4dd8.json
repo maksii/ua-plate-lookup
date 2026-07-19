@@ -1,0 +1,38 @@
+{
+  "id8": "266d4dd8",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Рокитнівська селищна рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [266d4dd8]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "specific vehicles serving municipal bus routes with license plate, VIN, brand, model, manufacture year, body type, passenger capacity, operator, and route information",
+  "region_hint": "Рокитнівська селищна рада",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity"
+      },
+      "quirks": "agencyName contains personal names of ФОPs (individual entrepreneurs) operating the vehicles; status/dateFrom/dateUntil indicate operational periods but columns not mapped to canonical oper_date; additional capacity breakdowns (seated/standing) present but consolidated to canonical seats field"
+    }
+  ],
+  "notes": "single file, 3 vehicles, minimal dataset; all in-scope data mapped"
+}

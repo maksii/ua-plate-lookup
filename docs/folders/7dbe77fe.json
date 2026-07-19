@@ -1,0 +1,54 @@
+{
+ "id8": "7dbe77fe",
+ "title": "Дані з системи \"Електронна черга перетину кордону\"",
+ "rel_path": "results/plates/Міністерство розвитку громад та територій України/Дані з системи \"Електронна черга перетину кордону\" [7dbe77fe]",
+ "in_scope": true,
+ "dataset_kind": "municipal_fleet",
+ "scope_reason": "border-crossing e-queue: per-vehicle sightings (plate, brand, type)",
+ "region_hint": "Ukraine (cross-border)",
+ "files": [
+  {
+   "rel": "queues.csv",
+   "ext": ".csv",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "delimited-text",
+   "encoding": "utf-8",
+   "delimiter": ",",
+   "sheet": null,
+   "header_row": 0,
+   "data_starts_row": 1,
+   "layout": "flat",
+   "record_grain": "one row per vehicle crossing queue entry",
+   "field_map": {
+    "plate": "vehicleNum",
+    "brand": "vehicleBrand",
+    "kind": "vehicleBodyType"
+   },
+   "quirks": "vehicleTrailerNum contains trailer plate number in separate column; timestamps (createdDateTime, aprovedDateTime, permitDateTime, entryDateTime, exitDateTime, cancellationDateTime) represent queue/crossing events not vehicle registration operations"
+  },
+  {
+   "rel": "busqueue.csv",
+   "ext": ".csv",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "delimited-text",
+   "encoding": "utf-8",
+   "delimiter": ",",
+   "sheet": null,
+   "header_row": 0,
+   "data_starts_row": 1,
+   "layout": "flat",
+   "record_grain": "one row per bus crossing queue entry",
+   "field_map": {
+    "plate": "vehicleNum",
+    "brand": "vehicleBrand",
+    "kind": "vehicleType",
+    "route": "routeName",
+    "operator": "carrierName"
+   },
+   "quirks": "vehicleTrailerNum present but typically null for buses; timestamps are queue/crossing operations not vehicle registration events; carrierName contains bus operator/carrier company name; mainDriverCitizenship and additionalDriverCitizenship are driver info (out of scope)"
+  }
+ ],
+ "notes": "Two CSV files with border crossing queue data: queues.csv tracks cargo/truck operations (~44MB), busqueue.csv tracks bus operations (~9MB). Both provide minimal vehicle data (plate, brand, type) with emphasis on operational/crossing timestamps and locations. No vehicle technical specs (model, year, color, VIN, fuel, weights, registration operations, KOATUU region codes) are present in this dataset."
+}

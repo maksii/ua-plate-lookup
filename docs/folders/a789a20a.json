@@ -1,0 +1,11 @@
+{
+  "id8": "a789a20a",
+  "title": "Дані про накладені штрафи за порушення правил паркування транспортних засобів",
+  "rel_path": "results/plates/Шептицька міська рада/Дані про накладені штрафи за порушення правил паркування транспортних [a789a20a]",
+  "in_scope": false,
+  "dataset_kind": "other",
+  "scope_reason": "Parking violation fines records: no vehicle identification (plate, VIN, brand, model, color) — location, fine amount, and inspector info only",
+  "region_hint": "Червоноград, Львівська",
+  "files": [],
+  "notes": "Dataset contains 4 CSV files (penalty.csv, penalty_2025-01-01.csv, penalty_2026-01-01.csv, penalty_2026-01-01-2.csv) with violation incident details and geolocation but zero vehicle-specific attributes needed for vehicle lookup."
+}

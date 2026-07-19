@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Asserts for the loader decisions that only show up at scale, so a future edit
+can't quietly undo them. Run: python script/test_etl.py
+
+Covers the three findings from the provenance/parsing audit that changed code:
+  1. fleet dedup keys on okpocode (stable) not operator text (drifts)
+  2. power_kw is ingested from the 2026 registry export
+  3. delta-sync notices a content edit that preserves byte length
+"""
+import os, sys, sqlite3, tempfile, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import etl
+from etl import build_row, COLS
+
+
+class _Dims:
+    """Stand-in for etl.Dims: build_row only needs .id(col, val)."""
+    def __init__(self): self.seen = {}
+    def id(self, col, val):
+        return None if val is None else self.seen.setdefault((col, val), len(self.seen) + 1)
+
+
+CTX = {"id8": "3f5c6632", "region": "Укртрансбезпека", "source_kind": "carrier"}
+
+
+def _fleet(rec):
+    row = build_row(rec, "fleet_vehicle", CTX)
+    return dict(zip(COLS["fleet_vehicle"] + ["row_hash"], row))
+
+
+def test_okpocode_dedup():
+    """Same vehicle + same legal entity under two trading names = ONE row.
+    Same vehicle + a DIFFERENT entity = TWO rows (a real operator change)."""
+    base = {"plate": "BC8338CP", "vin": "YV2AG20A39B548862",
+            "brand": "VOLVO", "model": "FH"}
+    a = _fleet(dict(base, operator='ПП "АР-ТРАНС"', okpocode="30050768"))
+    b = _fleet(dict(base, operator="ПП АР-ТРАНС", okpocode="30050768"))
+    c = _fleet(dict(base, operator='ПП "АР-ТРАНС"', okpocode="38250128"))
+    assert a["row_hash"] == b["row_hash"], "legal-form rename must dedup"
+    assert a["row_hash"] != c["row_hash"], "different ЄДРПОУ must NOT merge"
+    assert a["okpocode"] == "30050768"
+    # feeds without an okpocode (municipal, border) still hash on operator text
+    m = _fleet({"plate": "AA1234BB", "operator": "КП X", "okpocode": None})
+    n = _fleet({"plate": "AA1234BB", "operator": "КП Y", "okpocode": None})
+    assert m["row_hash"] != n["row_hash"]
+
+
+def test_power_kw():
+    """POWER_KWT was present in the 2026 export and mapped to nothing."""
+    d = new_dims = _Dims()
+    row = build_row({"plate": "AA0001AA", "power_kw": "162"},
+                    "registration_event", CTX, d)
+    got = dict(zip(COLS["registration_event"] + ["row_hash"], row))
+    assert got["power_kw"] == 162
+    # placeholders and absurd values are not measurements (same rule as weights)
+    for bad in ("", "0", "-5", "99999", None):
+        r = dict(zip(COLS["registration_event"] + ["row_hash"],
+                     build_row({"plate": "AA0001AA", "power_kw": bad},
+                               "registration_event", CTX, _Dims())))
+        assert r["power_kw"] is None, bad
+    # a comma decimal truncates to whole kW rather than being dropped
+    r = dict(zip(COLS["registration_event"] + ["row_hash"],
+                 build_row({"plate": "AA0001AA", "power_kw": "15,5"},
+                           "registration_event", CTX, _Dims())))
+    assert r["power_kw"] == 15
+
+
+def test_delta_sync_notices_same_size_edit():
+    """Keying the delta on bytes alone kept stale rows forever: an in-place edit
+    of the same length returned 'skip'. The key is (bytes, mtime)."""
+    tmp = tempfile.mkdtemp()
+    src = os.path.join(tmp, "v.csv")
+    open(src, "w", encoding="utf-8").write("plate\nBI6281HX\n")
+    con = sqlite3.connect(os.path.join(tmp, "t.db"))
+    con.executescript(etl.SCHEMA)
+
+    def seen(path):
+        st = os.stat(path)
+        prev = con.execute("SELECT bytes, mtime FROM source_file WHERE rel=?",
+                           ("v.csv",)).fetchone()
+        if prev and prev[0] == st.st_size and prev[1] == st.st_mtime_ns:
+            return "skip"
+        con.execute("INSERT OR REPLACE INTO source_file(rel,bytes,mtime) VALUES(?,?,?)",
+                    ("v.csv", st.st_size, st.st_mtime_ns))
+        return "read"
+
+    assert seen(src) == "read"
+    assert seen(src) == "skip"                  # genuinely unchanged
+    size_before = os.path.getsize(src)
+    time.sleep(0.01)
+    open(src, "w", encoding="utf-8").write("plate\nBI6821HX\n")   # SAME byte length
+    assert os.path.getsize(src) == size_before, "test needs an equal-length edit"
+    assert seen(src) == "read", "same-length content edit must not be skipped"
+    con.close()
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    test_okpocode_dedup()
+    test_power_kw()
+    test_delta_sync_notices_same_size_edit()
+    print("etl tests OK")

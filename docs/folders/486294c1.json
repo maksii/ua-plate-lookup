@@ -1,0 +1,33 @@
+{
+  "id8": "486294c1",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Калинівська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [486294c1]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Specific vehicles (buses, trolleybuses, trams) with license plates, brand/model, and capacity serving municipal passenger routes",
+  "region_hint": "Калинівськ, Донецька область",
+  "files": [
+    {
+      "rel": "no-6-vidomosti-pro-tz-iaki-obslugovuiut-pasazhirski-avtobusni-troleibusni-ta-tramvaini-marshruti.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "cp1251",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "brand": "vehicleNumber",
+        "model": "vehicleNumber",
+        "route": "routeId"
+      },
+      "quirks": "vehicleNumber combines brand, model, and license plate in one field with format 'BRAND MODEL PLATE' (e.g., 'MERCEDES BENZ 313 CDI АВ0600АА'). Plate is the last space-separated token in Ukrainian format (2 letters + 4 digits + 2 letters). Brand and model are combined before plate; typically brand is 1-3 words and model is remaining words. Field may contain leading/trailing spaces. routeId contains all 'null' values (empty). agencyId contains numeric IDs of unknown purpose, not mapped. agencyName contains personal names (operator/owner names), which are out of scope per data governance, not mapped. Two unnamed columns (positions 5-6) are empty."
+    }
+  ],
+  "notes": "37 vehicles total. Each vehicle record includes license plate, operator/owner information (personal names, out of scope), and all-null route information. Combined brand+model+plate in single column requires parsing for reliable extraction."
+}

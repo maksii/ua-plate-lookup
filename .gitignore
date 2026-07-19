@@ -1,0 +1,17 @@
+# Mirrored open data + built database — all regenerable, ~76 GB
+results/
+
+# Generated pipeline artifacts (docs/folders/*.json are INPUTS — keep them)
+docs/inventory.json
+docs/agent_input.json
+docs/coverage*.json
+docs/validation*.json
+docs/redo_list.json
+
+# Logs, caches
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store

@@ -1,0 +1,44 @@
+{
+  "id8": "1ff9c8df",
+  "title": "Інформація про кількість іноземних комерційних транспортних засобів, що в'їхали на митну територію України, в розрізі країни реєстрації",
+  "rel_path": "results/plates/Державна фіскальна служба України/Інформація про кількість іноземних комерційних транспортних засобів, щ [1ff9c8df]",
+  "in_scope": false,
+  "dataset_kind": "other",
+  "scope_reason": "Aggregate statistics only: vehicle counts by country of registration, not records of specific vehicles",
+  "region_hint": null,
+  "files": [
+    {
+      "rel": "inozemni-transprtni-zasobi_serpen.csv",
+      "ext": ".csv",
+      "in_scope": false,
+      "skip_reason": "Aggregate data: two columns only (country code, vehicle count), not vehicle-level records",
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per country",
+      "field_map": {},
+      "quirks": null
+    },
+    {
+      "rel": "kilkist-inozem-komerc-transport-2019-10-01-2019-10-31.csv",
+      "ext": ".csv",
+      "in_scope": false,
+      "skip_reason": "Aggregate data: two columns only (country, vehicle count), not vehicle-level records",
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ";",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per country",
+      "field_map": {},
+      "quirks": null
+    }
+  ],
+  "notes": "Dataset from Державна фіскальна служба України (State Fiscal Service of Ukraine). Contains only aggregate statistics on foreign commercial vehicles entering Ukraine customs territory, grouped by country of registration. No vehicle-level data (no plates, VINs, brands, models, colors, or any attributes of specific cars). Out of scope for vehicle-lookup database."
+}

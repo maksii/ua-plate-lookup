@@ -1,0 +1,35 @@
+{
+  "id8": "c2e96184",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Виконавчий комітет Миргородської міської ради/Відомості про транспортні засоби, які обслуговують пасажирські автобус [c2e96184]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Vehicles serving municipal bus, trolleybus, and tram routes with registration numbers, makes, models, and passenger capacity",
+  "region_hint": "Миргород",
+  "files": [
+    {
+      "rel": "v-idomosti-pro-transportni-zasobi-iaki.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "section",
+      "record_grain": "one vehicle per entry (2 rows: plate + brand/model pair)",
+      "field_map": {
+        "plate": "Номер та марка автомашини",
+        "brand": "Номер та марка автомашини",
+        "operator": "П.І.Б. перевізника",
+        "route": "Номер Маршруту",
+        "seats": "Кількість сидячих міст з місце водія",
+        "kind": null
+      },
+      "quirks": "Complex section layout: each vehicle record spans 2 rows (plate in first row, brand in parentheses in second row). Plate numbers like 'ВІ 3479 АА' alternate with brand/model info like '(БАЗ 22154)'. Sheets 2 and 3 are empty. Brand/model appears in both the same column as plate, wrapped in parentheses on alternating rows. The 'kind' (автобус/тролейбус/трамвай) is implied by the dataset title and route type, not stored as a separate field."
+    }
+  ],
+  "notes": "Municipal bus fleet for Mirgorod (Миргород). The dataset contains information about vehicles serving public transportation routes with route numbers, route names, operator information, vehicle registration numbers, brands/models, and passenger capacity. Only one sheet (Лист1) contains data; Sheets 2 and 3 are empty."
+}

@@ -1,0 +1,52 @@
+{
+  "id8": "e446a3a1",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Чернівецька міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [e446a3a1]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "municipal vehicles (trolleybuses/buses) serving Chernivtsi public transit routes with plate, operator, and route assignment",
+  "region_hint": "Чернівці",
+  "files": [
+    {
+      "rel": "vehicles-2024-10-26.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "agency_id is operator registry code, not car-specific; route_id may contain comma-separated list of routes"
+    },
+    {
+      "rel": "vehicles-2025-01-24.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicle_number",
+        "operator": "agency_name",
+        "route": "route_id"
+      },
+      "quirks": "agency_id is operator registry code, not car-specific; route_id may contain comma-separated list of routes"
+    }
+  ],
+  "notes": "both files share identical schema (4 columns); minimal data — only vehicle plate, operator, and routes, no brand/model/color; sorted by vehicle_number"
+}

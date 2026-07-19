@@ -1,0 +1,37 @@
+{
+  "id8": "9a3462e7",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+  "rel_path": "results/plates/Гайсинська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [9a3462e7]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "municipal fleet vehicles serving passenger bus/trolleybus/tram routes; contains brand, model, license plate, VIN, operator, route, passenger capacity",
+  "region_hint": "Гайсинськ",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity"
+      },
+      "quirks": "bodyType column is null for all rows; brand field sometimes contains single-letter codes (e.g. 'A'); status column is null; dateFrom/dateUntil fields (year values) have unclear semantics and are dropped"
+    }
+  ],
+  "notes": null
+}

@@ -1,0 +1,38 @@
+{
+  "id8": "36e771f8",
+  "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобусні, тролейбусні та трамвайні маршрути перевезення",
+  "rel_path": "results/plates/Надвірнянська міська рада/Відомості про транспортні засоби, які обслуговують пасажирські автобус [36e771f8]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Municipal fleet vehicles serving passenger bus, trolleybus, and tram routes with specific car details: license plate, VIN, brand, model, year, operator, route, and passenger capacity.",
+  "region_hint": "Надвірна",
+  "files": [
+    {
+      "rel": "vehicles.csv",
+      "ext": ".csv",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "delimited-text",
+      "encoding": "utf-8",
+      "delimiter": ",",
+      "sheet": null,
+      "header_row": 0,
+      "data_starts_row": 1,
+      "layout": "flat",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "vehicleNumber",
+        "vin": "vehicleVin",
+        "kind": "bodyType",
+        "brand": "brand",
+        "model": "model",
+        "make_year": "year",
+        "operator": "agencyName",
+        "route": "routeId",
+        "seats": "capacity"
+      },
+      "quirks": "Operator names include person names (private operators), not just legal entities; capacity field often null; VIN can be null; dateFrom/dateUntil are operational dates (not registration operations), thus not mapped; status shows 'використовується' (in use), status/wheelchairAccessible/isLowFloor/bikesAllowed are operational features, not mapped."
+    }
+  ],
+  "notes": "Single CSV file with 19 columns; data is flat structure with one vehicle per row."
+}

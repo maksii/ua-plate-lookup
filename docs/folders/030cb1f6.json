@@ -1,0 +1,49 @@
+{
+ "id8": "030cb1f6",
+ "title": "Перелік об'єктів комунальної власності КП _СМУ_",
+ "rel_path": "results/plates/Дрогобицька міська рада/Перелік об'єктів комунальної власності КП _СМУ_ [030cb1f6]",
+ "in_scope": true,
+ "dataset_kind": "municipal_fleet",
+ "scope_reason": "Municipal vehicle fleet with model year and vehicle type information",
+ "region_hint": "Дрогобицька міська рада",
+ "files": [
+  {
+   "rel": "СМУ Об'єкти комунальної власності.xls",
+   "ext": ".xls",
+   "in_scope": false,
+   "skip_reason": "Municipal property objects (buildings, infrastructure), not vehicles",
+   "format": "xlrd-workbook",
+   "encoding": null,
+   "delimiter": null,
+   "sheet": "СМУ комунальні об'єкти",
+   "header_row": 0,
+   "data_starts_row": 1,
+   "layout": "flat",
+   "record_grain": null,
+   "field_map": {},
+   "quirks": null
+  },
+  {
+   "rel": "СМУ Транспортні засоби .xls",
+   "ext": ".xls",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "xlrd-workbook",
+   "encoding": null,
+   "delimiter": null,
+   "sheet": "СМУ транспортні засоби",
+   "header_row": 0,
+   "data_starts_row": 1,
+   "layout": "flat",
+   "record_grain": "one row per vehicle",
+   "field_map": {
+    "plate": "Номер",
+    "kind": "Характеристика об'єкта",
+    "model": "Модель",
+    "make_year": "Рік випуску (будівництва)"
+   },
+   "quirks": "plate values prefixed 'д.н.'/'д/н' (=держ. номер); old special-equipment plates"
+  }
+ ],
+ "notes": "First file contains buildings/infrastructure only. Second file is municipal fleet (vehicles). Fleet vehicles are mostly specialized equipment (graders, sweepers, excavators, buses) from 1972-2006."
+}

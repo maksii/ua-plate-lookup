@@ -1,0 +1,75 @@
+{
+  "id8": "ee17ce19",
+  "title": "Спецтехніка, що використовується для надання комунальних послуг",
+  "rel_path": "results/plates/Комунальне підприємство _Аварійно-диспетчерська служба_ Кропивницької/Спецтехніка, що використовується для надання комунальних послуг [ee17ce19]",
+  "in_scope": true,
+  "dataset_kind": "municipal_fleet",
+  "scope_reason": "Special equipment (vehicles) registered to municipal services for delivery and maintenance work in Kropyvnytskyi",
+  "region_hint": "Кропивницька",
+  "files": [
+    {
+      "rel": "transportni-zasobi_2.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 1,
+      "data_starts_row": 2,
+      "layout": "section",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Номерний знак",
+        "brand": "Назва транспортного засобу",
+        "model": "Назва транспортного засобу",
+        "purpose": "Експлуатація"
+      },
+      "quirks": "Title row (row 0) contains organization name; brand and model are combined in 'Назва транспортного засобу' field—brand is typically the first word (e.g., 'УАЗ', 'ГАЗ', 'МТЗ'), rest is model designation; plates may contain trailing spaces"
+    },
+    {
+      "rel": "transportni-zasobi_2-2.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 1,
+      "data_starts_row": 2,
+      "layout": "section",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Номерний знак",
+        "brand": "Назва транспортного засобу",
+        "model": "Назва транспортного засобу",
+        "purpose": "Експлуатація"
+      },
+      "quirks": "Title row (row 0) contains organization name; brand and model are combined in 'Назва транспортного засобу' field—brand is typically the first word (e.g., 'УАЗ', 'ГАЗ', 'МТЗ'), rest is model designation; plates may contain trailing spaces"
+    },
+    {
+      "rel": "transportni-zasobi_2-3.xlsx",
+      "ext": ".xlsx",
+      "in_scope": true,
+      "skip_reason": null,
+      "format": "xlsx",
+      "encoding": "utf-8",
+      "delimiter": null,
+      "sheet": "Лист1",
+      "header_row": 1,
+      "data_starts_row": 2,
+      "layout": "section",
+      "record_grain": "one row per vehicle",
+      "field_map": {
+        "plate": "Номерний знак",
+        "brand": "Назва транспортного засобу",
+        "model": "Назва транспортного засобу",
+        "purpose": "Експлуатація"
+      },
+      "quirks": "Title row (row 0) contains organization name; brand and model are combined in 'Назва транспортного засобу' field—brand is typically the first word (e.g., 'УАЗ', 'ГАЗ', 'МТЗ'), rest is model designation; plates may contain trailing spaces"
+    }
+  ],
+  "notes": "All three XLSX files have identical structure and content—3 replicates. 19 vehicles listed across replicates, each with Kyrghiz license plate (ВА region prefix), all used for emergency dispatch and municipal maintenance services."
+}

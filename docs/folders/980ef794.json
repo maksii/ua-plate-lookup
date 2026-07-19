@@ -1,0 +1,92 @@
+{
+ "id8": "980ef794",
+ "title": "Перелік об'єктів комунальної власності територіальної громади м. Чернігова",
+ "rel_path": "results/plates/Фонд комунального майна Чернігівської міської ради/Перелік об'єктів комунальної власності територіальної громади м. Черні [980ef794]",
+ "in_scope": true,
+ "dataset_kind": "municipal_fleet",
+ "scope_reason": "Municipal vehicle fleet (КТЗ sheets) with license plates, makes, years, and operators",
+ "region_hint": "Чернігів",
+ "files": [
+  {
+   "rel": "perelik-2019.xls",
+   "ext": ".xls",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "xlrd-workbook",
+   "encoding": "cp1252",
+   "delimiter": null,
+   "sheet": "КТЗ",
+   "header_row": 0,
+   "data_starts_row": 1,
+   "layout": "flat",
+   "record_grain": "one row per vehicle",
+   "field_map": {
+    "plate": "Реєстраційний номер",
+    "make_year": "Рік введення в експлу атацію",
+    "operator": "Назва підприємства, \nустанови, організації, закладу. \nЮридична адреса. \nРеєстраційний №."
+   },
+   "quirks": "Vehicle name in column 2 (Назва майна) contains type and brand/model together (e.g., 'Автомобіль RENAULT MEGAN'); brand and model not separately mapped"
+  },
+  {
+   "rel": "perelik2023.xls",
+   "ext": ".xls",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "xlrd-workbook",
+   "encoding": "cp1252",
+   "delimiter": null,
+   "sheet": "КТЗ",
+   "header_row": 0,
+   "data_starts_row": 1,
+   "layout": "flat",
+   "record_grain": "one row per vehicle",
+   "field_map": {
+    "plate": "Реєстраційний номер",
+    "make_year": "Рік введення в експлу атацію",
+    "operator": "Назва підприємства, \nустанови, організації, закладу. \nЮридична адреса. \nРеєстраційний №."
+   },
+   "quirks": "Vehicle name in column 2 (Назва майна) contains type and brand/model together; brand and model not separately mapped"
+  },
+  {
+   "rel": "perelik_kom_maina2024.xls",
+   "ext": ".xls",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "xlrd-workbook",
+   "encoding": "cp1252",
+   "delimiter": null,
+   "sheet": "КТЗ",
+   "header_row": 3,
+   "data_starts_row": 4,
+   "layout": "section",
+   "record_grain": "one row per vehicle",
+   "field_map": {
+    "plate": "Реєстраційний номер",
+    "make_year": "Рік введення в експлу атацію",
+    "operator": "Назва підприємства, \nустанови, організації, закладу. \nЮридична адреса. \nРеєстраційний №."
+   },
+   "quirks": "Document header rows 0-2 precede column headers at row 3; vehicle name contains type and brand/model together"
+  },
+  {
+   "rel": "perelik-2025.xls",
+   "ext": ".xls",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "xlrd-workbook",
+   "encoding": "cp1252",
+   "delimiter": null,
+   "sheet": "КТЗ",
+   "header_row": 3,
+   "data_starts_row": 4,
+   "layout": "section",
+   "record_grain": "one row per vehicle",
+   "field_map": {
+    "plate": "Реєстраційний номер",
+    "make_year": "Рік введення в експлу атацію",
+    "operator": "Назва підприємства, \nустанови, організації, закладу. \nЮридична адреса. \nРеєстраційний №."
+   },
+   "quirks": "Document header rows 0-2 precede column headers at row 3; vehicle name contains type and brand/model together"
+  }
+ ],
+ "notes": "All 4 XLS files share identical КТЗ (vehicle) sheet schema. Each file also contains sheets for immovable property (Перелік нерухомість) and housing (marked out of scope). The vehicle name column combines vehicle type (Автомобіль, Автобус, Трактор, etc.) with brand and model—cannot split further without parsing. Files 2019 and 2023 use flat layout (headers at row 0); files 2024 and 2025 use section layout (headers at row 3 after document title block)."
+}
