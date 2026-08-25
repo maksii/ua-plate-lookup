@@ -22,10 +22,10 @@ Usage:
   python etl.py --only municipal_fleet stolen   # subset (fast smoke test)
   python etl.py --db path.db --reset            # fresh DB
 """
-import os, sys, json, glob, sqlite3, hashlib, time, argparse
+import os, sys, json, glob, sqlite3, hashlib, time, argparse, functools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import extract
-from catalog import real_path, _index
+from catalog import real_path, folder_path, _index
 from normalize import (norm_plate, plausible_plate, clean, clean_vin, split_oper,
                        to_int, pos_int, to_year, to_date)
 
@@ -42,7 +42,7 @@ DIM_COLS = ["oper_name", "dep", "fuel", "purpose", "body", "kind", "color"]
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS source_file(
   id INTEGER PRIMARY KEY, id8 TEXT, rel TEXT UNIQUE, bytes INTEGER, mtime INTEGER,
-  kind TEXT, rows_in INTEGER, rows_kept INTEGER, loaded_at TEXT);
+  kind TEXT, rows_in INTEGER, rows_kept INTEGER, loaded_at TEXT, published_at TEXT);
 CREATE TABLE IF NOT EXISTS registration_event(
   id INTEGER PRIMARY KEY, plate_norm TEXT, plate TEXT, vin TEXT,
   oper_code TEXT, oper_name_id INTEGER, oper_date TEXT, dep_id INTEGER,
@@ -54,15 +54,35 @@ CREATE TABLE IF NOT EXISTS stolen_vehicle(
   id INTEGER PRIMARY KEY, plate_norm TEXT, plate TEXT, vin TEXT, chassis_no TEXT,
   engine_no TEXT, brand TEXT, model TEXT, color TEXT, kind TEXT,
   seizure_date TEXT, organ_unit TEXT, source_kind TEXT, source_id INTEGER,
-  row_hash BLOB UNIQUE);
+  row_hash BLOB UNIQUE, insert_date TEXT, first_seen TEXT, last_seen TEXT,
+  is_current INTEGER);
 CREATE TABLE IF NOT EXISTS fleet_vehicle(
   id INTEGER PRIMARY KEY, plate_norm TEXT, plate TEXT, vin TEXT, brand TEXT,
   model TEXT, make_year INTEGER, kind TEXT, body TEXT, color TEXT, fuel TEXT,
   seats INTEGER, own_weight INTEGER, operator TEXT, okpocode TEXT, route TEXT,
-  region TEXT, source_kind TEXT, id8 TEXT, source_id INTEGER, row_hash BLOB UNIQUE);
+  region TEXT, source_kind TEXT, id8 TEXT, source_id INTEGER, row_hash BLOB UNIQUE,
+  status TEXT, date_from TEXT, date_to TEXT, place TEXT, first_seen TEXT, last_seen TEXT);
 """ + "".join(
     f"CREATE TABLE IF NOT EXISTS dim_{c}(id INTEGER PRIMARY KEY, val TEXT UNIQUE);\n"
     for c in DIM_COLS)
+
+# Columns added after the first build. open_db() ALTERs them onto an existing
+# DB so a delta-sync never needs a from-scratch rebuild of the 24M-row registry.
+#
+# Snapshot feeds (stolen list, carrier register, border queue, municipal
+# rosters) are re-published whole; a row that vanishes from the next snapshot
+# is HISTORY, not an error — the car was found, the licence lapsed, the bus was
+# sold. So those rows are never deleted: first_seen/last_seen record the
+# publisher snapshot dates the row was present in, and stolen_vehicle.is_current
+# says whether it is in the latest list. A plate that WAS wanted and now is not
+# is exactly what an operator needs to see (returned car, or plates re-used).
+ADDED_COLS = {
+    "source_file": [("published_at", "TEXT")],
+    "stolen_vehicle": [("insert_date", "TEXT"), ("first_seen", "TEXT"),
+                       ("last_seen", "TEXT"), ("is_current", "INTEGER")],
+    "fleet_vehicle": [("status", "TEXT"), ("date_from", "TEXT"), ("date_to", "TEXT"),
+                      ("place", "TEXT"), ("first_seen", "TEXT"), ("last_seen", "TEXT")],
+}
 
 
 class Dims:
@@ -84,6 +104,36 @@ class Dims:
         return m[val]
 
 
+# One timeline per vehicle across the three fact tables, so a consumer can ask
+# "everything known about this plate / VIN, in date order" in ONE query:
+#   SELECT * FROM vehicle_timeline WHERE plate_norm=? ORDER BY date;
+# SQLite pushes the WHERE into every UNION ALL branch, so each branch is an index
+# hit on plate_norm/vin (checked with EXPLAIN QUERY PLAN), never a scan.
+# `what` is the event kind; `date` is the best date each source has:
+# registration -> oper_date; stolen -> seizure_date (insert_date if missing);
+# fleet -> date_from, else the first snapshot the row appeared in.
+TIMELINE = """
+DROP VIEW IF EXISTS vehicle_timeline;
+CREATE VIEW vehicle_timeline AS
+SELECT 'registration' AS what, r.oper_date AS date, r.plate_norm, r.plate, r.vin,
+       n.val AS detail, r.brand, r.model, r.make_year, NULL AS status,
+       NULL AS date_to, NULL AS first_seen, NULL AS last_seen, NULL AS is_current,
+       'registration_event' AS src_table, r.id AS src_id
+  FROM registration_event r LEFT JOIN dim_oper_name n ON n.id = r.oper_name_id
+UNION ALL
+SELECT 'stolen', coalesce(seizure_date, insert_date), plate_norm, plate, vin,
+       organ_unit, brand, model, NULL, CASE is_current WHEN 1 THEN 'wanted' ELSE 'was wanted' END,
+       NULL, first_seen, last_seen, is_current, 'stolen_vehicle', id
+  FROM stolen_vehicle
+UNION ALL
+SELECT source_kind, coalesce(date_from, first_seen), plate_norm, plate, vin,
+       nullif(ltrim(coalesce(operator, '') || coalesce(' · ' || route, '')
+                    || coalesce(' · ' || place, ''), ' ·'), ''),
+       brand, model, make_year, status, date_to, first_seen, last_seen, NULL,
+       'fleet_vehicle', id
+  FROM fleet_vehicle;
+"""
+
 INDEXES = [
     "CREATE INDEX IF NOT EXISTS ix_re_plate ON registration_event(plate_norm)",
     "CREATE INDEX IF NOT EXISTS ix_re_vin ON registration_event(vin)",
@@ -100,10 +150,12 @@ COLS = {
         "make_year", "color_id", "kind_id", "body_id", "purpose_id", "fuel_id",
         "capacity_cc", "power_kw", "own_weight", "total_weight"],
     "stolen_vehicle": ["plate_norm", "plate", "vin", "chassis_no", "engine_no",
-        "brand", "model", "color", "kind", "seizure_date", "organ_unit", "source_kind"],
+        "brand", "model", "color", "kind", "seizure_date", "organ_unit", "source_kind",
+        "insert_date"],
     "fleet_vehicle": ["plate_norm", "plate", "vin", "brand", "model", "make_year",
         "kind", "body", "color", "fuel", "seats", "own_weight", "operator",
-        "okpocode", "route", "region", "source_kind", "id8"],
+        "okpocode", "route", "region", "source_kind", "id8",
+        "status", "date_from", "date_to", "place"],
 }
 TABLE_FOR = {"national_registry": "registration_event", "stolen": "stolen_vehicle",
              "carrier": "fleet_vehicle", "municipal_fleet": "fleet_vehicle"}
@@ -155,7 +207,8 @@ def build_row(rec, table, ctx, dims=None):
         d = dict(common, chassis_no=clean(rec.get("chassis_no")),
                  engine_no=clean(rec.get("engine_no")),
                  seizure_date=to_date(rec.get("seizure_date")),
-                 organ_unit=clean(rec.get("organ_unit")), source_kind=ctx["source_kind"])
+                 organ_unit=clean(rec.get("organ_unit")), source_kind=ctx["source_kind"],
+                 insert_date=to_date(rec.get("insert_date")))
         bm = clean(rec.get("brand_model"))       # МВС: "MERCEDES BENZ - SPRINT"
         if bm and not d["model"]:
             b, sep, m = bm.partition(" - ")
@@ -173,7 +226,12 @@ def build_row(rec, table, ctx, dims=None):
                  operator=clean(rec.get("operator")),
                  okpocode=clean(rec.get("okpocode")),
                  route=clean(rec.get("route")),
-                 region=ctx["region"], source_kind=ctx["source_kind"], id8=ctx["id8"])
+                 region=ctx["region"], source_kind=ctx["source_kind"], id8=ctx["id8"],
+                 # validity of THIS operator relationship / sighting: licence
+                 # start-end (carrier), on-route from-until + status (municipal),
+                 # entry-exit time + crossing point (border queue)
+                 status=clean(rec.get("status")), date_from=to_date(rec.get("date_from")),
+                 date_to=to_date(rec.get("date_to")), place=clean(rec.get("place")))
         # Hash the operator's ЄДРПОУ/ІПН when the feed publishes one, else its
         # name. The carrier feed is 302 snapshots and the NAME drifts within one
         # legal entity ('ТОВ "ШАХІН"' -> 'ТЗОВ "ШАХІН"'), which split one vehicle
@@ -182,8 +240,11 @@ def build_row(rec, table, ctx, dims=None):
         # 63.1% do not (a genuine change of operator — keep both). Only the code
         # separates them; matching on operator TEXT is wrong in both directions.
         # municipal_fleet/border_queue publish no okpocode, so they hash as before.
+        # status/dates/place are part of the identity of the relationship: a
+        # renewed licence or a later border crossing is a new history row, and
+        # the same vehicle on the same route across 300 snapshots is still one.
         h = rhash(pn, vin, d["brand"], d["model"], d["okpocode"] or d["operator"],
-                  d["route"], ctx["id8"])
+                  d["route"], ctx["id8"], d["status"], d["date_from"], d["date_to"], d["place"])
     return tuple(d[c] for c in COLS[table]) + (h,)
 
 
@@ -201,7 +262,35 @@ def open_db(path, reset):
     con.executescript("PRAGMA journal_mode=WAL; PRAGMA synchronous=OFF; "
                        "PRAGMA cache_size=-400000;")
     con.executescript(SCHEMA)
+    for table, cols in ADDED_COLS.items():
+        have = {r[1] for r in con.execute(f"PRAGMA table_info({table})")}
+        for col, typ in cols:
+            if col not in have:
+                con.execute(f"ALTER TABLE {table} ADD COLUMN {col} {typ}")
+    con.commit()
     return con
+
+
+@functools.lru_cache(maxsize=None)
+def _resources(id8):
+    """{local file name: CKAN resource metadata} written by datagovua_fetch.py."""
+    try:
+        with open(os.path.join(folder_path(id8), "_resources.json"), encoding="utf-8") as fh:
+            return {r["file"]: r for r in json.load(fh)}
+    except (OSError, TypeError, ValueError):
+        return {}
+
+
+def published_at(id8, file_rel, path):
+    """Date the publisher's copy of this file dates from: CKAN last_modified of
+    the resource (or of the zip it was extracted from), else the download mtime.
+    This is the snapshot date behind first_seen/last_seen."""
+    top = file_rel.replace("\\", "/").split("/")[0]
+    if top.endswith("_extracted"):
+        top = top[:-len("_extracted")] + ".zip"
+    r = _resources(id8).get(top) or {}
+    lm = r.get("last_modified") or r.get("created")
+    return lm[:10] if lm else time.strftime("%Y-%m-%d", time.localtime(os.stat(path).st_mtime))
 
 
 def load_file(con, id8, fo, kind, ctx, dims):
@@ -220,20 +309,37 @@ def load_file(con, id8, fo, kind, ctx, dims):
     prev = con.execute("SELECT bytes, mtime FROM source_file WHERE rel=?", (rel,)).fetchone()
     if prev and prev[0] == bytes_ and prev[1] == mtime:
         return "skip"  # unchanged -> delta-sync skip
-    con.execute("INSERT OR REPLACE INTO source_file(id8,rel,bytes,mtime,kind,rows_in,rows_kept,loaded_at) "
-                "VALUES(?,?,?,?,?,0,0,?)", (id8, rel, bytes_, mtime, kind,
-                                            time.strftime("%Y-%m-%d %H:%M:%S")))
+    # Upsert, not INSERT OR REPLACE: REPLACE deletes the row and reinserts it
+    # under a NEW id, so every fact row loaded from the previous version of a
+    # refreshed feed (carswanted.json is republished in place) was left pointing
+    # at a source_id that no longer existed. Keep the id; refresh the metadata.
+    snap = published_at(id8, fo["rel"], path)
+    con.execute("INSERT INTO source_file(id8,rel,bytes,mtime,kind,rows_in,rows_kept,loaded_at,published_at) "
+                "VALUES(?,?,?,?,?,0,0,?,?) ON CONFLICT(rel) DO UPDATE SET bytes=excluded.bytes, "
+                "mtime=excluded.mtime, kind=excluded.kind, rows_in=0, rows_kept=0, "
+                "loaded_at=excluded.loaded_at, published_at=excluded.published_at",
+                (id8, rel, bytes_, mtime, kind, time.strftime("%Y-%m-%d %H:%M:%S"), snap))
     src_id = con.execute("SELECT id FROM source_file WHERE rel=?", (rel,)).fetchone()[0]
     table = TABLE_FOR[kind]
     cols = COLS[table] + ["row_hash", "source_id"]
-    sql = f"INSERT OR IGNORE INTO {table}({','.join(cols)}) VALUES({','.join('?'*len(cols))})"
+    if table == "registration_event":     # an operations log: a row is an event, never re-seen
+        tail = (src_id,)
+        sql = f"INSERT OR IGNORE INTO {table}({','.join(cols)}) VALUES({','.join('?'*len(cols))})"
+    else:                                 # a snapshot: widen the row's seen-window instead
+        cols += ["first_seen", "last_seen"]
+        tail = (src_id, snap, snap)
+        sql = (f"INSERT INTO {table}({','.join(cols)}) VALUES({','.join('?'*len(cols))}) "
+               "ON CONFLICT(row_hash) DO UPDATE SET "
+               "first_seen=min(first_seen, excluded.first_seen), "
+               "last_seen=max(last_seen, excluded.last_seen) "
+               "WHERE excluded.first_seen < first_seen OR excluded.last_seen > last_seen")
     batch, n_in, n_keep = [], 0, 0
     for rec in extract.extract_file(id8, fo, kind):
         n_in += 1
         row = build_row(rec, table, ctx, dims)
         if row is None:
             continue
-        batch.append(row + (src_id,))
+        batch.append(row + tail)
         n_keep += 1
         if len(batch) >= BATCH:
             con.executemany(sql, batch); batch = []
@@ -250,9 +356,17 @@ def main():
     ap.add_argument("--only", nargs="*", help="limit to dataset_kinds")
     ap.add_argument("--reset", action="store_true")
     ap.add_argument("--no-index", action="store_true", help="skip index build (for staged loads)")
+    ap.add_argument("--rebuild", nargs="*", default=[],
+                    help="dataset_kinds to drop and reload (after a mapping/hash change)")
     a = ap.parse_args()
 
     con = open_db(a.db, a.reset)
+    for kind in a.rebuild:
+        con.execute(f"DELETE FROM {TABLE_FOR[kind]} WHERE source_id IN "
+                    "(SELECT id FROM source_file WHERE kind=?)", (kind,))
+        con.execute("DELETE FROM source_file WHERE kind=?", (kind,))
+        print(f"rebuild: dropped {kind}", flush=True)
+    con.commit()
     dims = Dims(con)
     inv = _index()
     reports = sorted(glob.glob(os.path.join(ROOT, "docs", "folders", "*.json")))
@@ -276,12 +390,26 @@ def main():
             n_files += 1; tot_in += r[0]; tot_keep += r[1]
             print(f"  [{kind[:4]}] {rep['id8']} {fo['rel'][:55]}  in={r[0]} kept={r[1]}", flush=True)
 
+    # in the latest wanted list = last seen in the newest stolen snapshot loaded
+    con.execute("UPDATE stolen_vehicle SET is_current = "
+                "(last_seen = (SELECT max(last_seen) FROM stolen_vehicle))")
+    con.commit()
     if not a.no_index:
         print("building indexes...", flush=True)
         for ix in INDEXES:
             con.execute(ix)
         con.execute("ANALYZE")   # sqlite_stat1 was missing; planner was guessing
         con.commit()
+    con.executescript(TIMELINE)
+    # what a third party needs to know about the file they were handed
+    con.execute("CREATE TABLE IF NOT EXISTS db_meta(key TEXT PRIMARY KEY, val TEXT)")
+    meta = {"built_at": time.strftime("%Y-%m-%d %H:%M:%S"), "schema_version": "2",
+            "plate_norm_rule": "Cyrillic homoglyphs АВЕІКМНОРСТУХ->Latin, strip non-alnum, upper (normalize.norm_plate)",
+            "docs": "DATABASE.md / docs/PIPELINE.md in the repo"}
+    for kind, pub in con.execute("SELECT kind, max(published_at) FROM source_file GROUP BY kind"):
+        meta[f"newest_source_{kind}"] = pub
+    con.executemany("INSERT OR REPLACE INTO db_meta(key,val) VALUES(?,?)", meta.items())
+    con.commit()
     for t in ("registration_event", "stolen_vehicle", "fleet_vehicle"):
         c = con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
         print(f"{t}: {c:,} rows")

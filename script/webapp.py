@@ -41,8 +41,8 @@ def rows(c, sql, args=()):
 
 # ---------------------------------------------------------------- lookup -----
 
-SV = ("SELECT plate,vin,brand,model,color,kind,seizure_date,organ_unit,source_kind "
-      "FROM stolen_vehicle WHERE ")
+SV = ("SELECT plate,vin,brand,model,color,kind,seizure_date,organ_unit,source_kind,"
+      "insert_date,first_seen,last_seen,is_current FROM stolen_vehicle WHERE ")
 EV = ("SELECT r.oper_date, n.val AS oper_name, r.oper_code, r.plate, r.vin, r.brand, "
       "r.model, r.make_year, c.val AS color, k.val AS kind, b.val AS body, "
       "f.val AS fuel, p.val AS purpose, d.val AS dep, r.capacity_cc, "
@@ -56,7 +56,8 @@ EV = ("SELECT r.oper_date, n.val AS oper_name, r.oper_code, r.plate, r.vin, r.br
       "LEFT JOIN dim_purpose p ON p.id = r.purpose_id "
       "LEFT JOIN dim_dep   d ON d.id = r.dep_id WHERE ")
 FV = ("SELECT plate,vin,brand,model,make_year,kind,seats,operator,route,region,"
-      "source_kind FROM fleet_vehicle WHERE ")
+      "source_kind,status,date_from,date_to,place,first_seen,last_seen "
+      "FROM fleet_vehicle WHERE ")
 
 
 def _looks_like_vin(s):
@@ -429,10 +430,13 @@ function render(d){
    у ньому не з'явиться.</p></div>`;
  let h=`<p class=mut>Знайдено за ${d.matched_by==='vin'?'VIN':'номером'}:
    <code>${E(d.matched_by==='vin'?d.query:d.plate_norm)}</code> · ${d.ms} мс</p>`;
- if(d.stolen&&d.stolen.length){h+=`<div class="card alert"><h2>⚠ У РОЗШУКУ / WANTED (${d.stolen.length})</h2>`;
-   for(const s of d.stolen)h+=`<div style=margin-bottom:8px>${E(s.brand||'')} ${E(s.model||'')} ${E(s.color||'')}
-     — <b>вилучено ${E(s.seizure_date||'?')}</b><br><span class=mut>${E(s.organ_unit||'')} · VIN ${E(s.vin||'—')}</span></div>`;
-   h+='</div>'}
+ if(d.stolen&&d.stolen.length){const cur=d.stolen.filter(s=>s.is_current),past=d.stolen.filter(s=>!s.is_current);
+   const card=(list,cls,title)=>{if(!list.length)return '';let x=`<div class="card ${cls}"><h2>${title} (${list.length})</h2>`;
+     for(const s of list)x+=`<div style=margin-bottom:8px>${E(s.brand||'')} ${E(s.model||'')} ${E(s.color||'')}
+       — <b>вилучено ${E(s.seizure_date||'?')}</b>${s.insert_date?' · внесено '+E(s.insert_date):''}<br><span class=mut>${E(s.organ_unit||'')} · VIN ${E(s.vin||'—')}
+       · у переліку ${E(s.first_seen||'?')} → ${E(s.last_seen||'?')}</span></div>`;return x+'</div>'};
+   h+=card(cur,'alert','⚠ У РОЗШУКУ / WANTED');
+   h+=card(past,'','ℹ БУВ У РОЗШУКУ — зник з останнього переліку (повернуто власнику або номери на іншому авто)')}
  const id=d.identity;
  if(id){h+=`<div class=card><h2>Транспортний засіб</h2>
    <div class=big>${E(id.brand||'')} ${E(id.model||'')}</div>
@@ -442,10 +446,12 @@ function render(d){
  if(d.fleet&&d.fleet.length){h+=`<div class=card><h2>Перевізник / муніципальний ТЗ</h2>`;
    for(const f of d.fleet){const t=f.source_kind==='carrier'?'ліцензований перевізник':
      f.source_kind==='border_queue'?'перетин кордону':'міський маршрут';
+     const per=(f.date_from||f.date_to)?` · ${E(f.date_from||'…')} → ${E(f.date_to||'…')}`:'';
      h+=`<div style=margin-bottom:10px><span class=tag>${E(t)}</span> ${E(f.operator||'')}
-     ${f.route?'· маршрут '+E(f.route):''} ${f.region?'· '+E(f.region):''}
+     ${f.route?'· маршрут '+E(f.route):''} ${f.place?'· '+E(f.place):''} ${f.region?'· '+E(f.region):''}
+     ${f.status?'· '+E(f.status):''}${per}
      <br><span class=mut>${E(f.brand||'')} ${E(f.model||'')} ${f.seats?'· '+E(f.seats)+' місць':''}
-     ${f.vin?'· VIN '+E(f.vin):''}</span></div>`}
+     ${f.vin?'· VIN '+E(f.vin):''} · у джерелі ${E(f.first_seen||'?')} → ${E(f.last_seen||'?')}</span></div>`}
    h+='</div>'}
  h+=`<div class=card><h2>Історія реєстрації (${d.n_events})</h2>`;
  if(d.n_events){if(d.vins.length>1)h+=`<p class=mut>⚑ Цей номер був на ${d.vins.length} різних ТЗ (VIN).</p>`;

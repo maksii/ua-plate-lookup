@@ -1,10 +1,11 @@
 # vehicles.db — consumer guide
 
-A single SQLite file, `results/vehicles.db` (5.2 GB), built from Ukrainian
-open-data vehicle registers. Purpose: **look up a license plate → know the car**
-(make/model/year/colour/type), its **registration history**, whether it is
-**wanted/stolen**, and any **operator** (municipal route / commercial carrier /
-border sighting).
+A single SQLite file, `results/vehicles.db` (5.4 GB), built from Ukrainian
+open-data vehicle registers. Purpose: **look up a license plate or VIN → the
+vehicle's history**: identity (make/model/year/colour/type), every registration
+operation since 2013, whether it is or **was** wanted/stolen, and every operator
+relationship (municipal route / licensed carrier / border crossing) with its
+validity dates. Start with the `vehicle_timeline` view below.
 
 - Engine: SQLite 3. Open **read-only**: `file:results/vehicles.db?mode=ro` (uri=True).
 - Safe to query while it is being rebuilt (WAL mode) — verified: 15/15 reads
@@ -94,16 +95,30 @@ registration_event(oper_name_id, oper_date)` — it does not exist today.
 `LIKE`/filter queries need no join. `stolen_vehicle` and `fleet_vehicle` keep all
 their columns as text — they are small enough that normalizing them buys nothing.
 
-### `stolen_vehicle` — wanted / stolen flag (Нацполіція + МВС)
+### `stolen_vehicle` — wanted / stolen, with history (Нацполіція + МВС)
 | column | meaning |
 |---|---|
 | `plate_norm`, `plate`, `vin`, `chassis_no`, `engine_no` | identifiers |
 | `brand`, `model`, `color`, `kind` | vehicle |
-| `seizure_date` | when reported stolen/seized (ISO) |
+| `seizure_date` | when it was stolen/seized (ISO) |
+| `insert_date` | when the record entered the wanted register (often months after `seizure_date`) — the earliest date a lookup could have flagged it |
 | `organ_unit` | police unit that filed it |
+| `first_seen`, `last_seen` | publisher snapshot dates this record was present in (see *Snapshot history* below) |
+| `is_current` | `1` = in the **latest** wanted list; `0` = **was** wanted, no longer listed |
 | `source_kind` | `stolen` |
 
-### `fleet_vehicle` — operator info (municipal + carrier + border)
+⚑ **Rows are never deleted when a car leaves the wanted list.** Check
+`is_current`: `1` means wanted now; `0` means it was wanted between `first_seen`
+and `last_seen` and has since dropped off the list — the car was recovered, or
+the plates were re-issued/re-used. Both states matter to an operator: a plate
+that was on a stolen car and now sits on a different VIN is a signal, not noise.
+
+### `fleet_vehicle` — operator relationships and sightings (municipal + carrier + border)
+One row = one **(vehicle, operator, validity)** relationship or one border
+sighting. The same bus under the same carrier across 300 register snapshots is
+one row; a renewed licence, a change of operator, or another border crossing
+is another row. That is the history.
+
 | column | meaning |
 |---|---|
 | `plate_norm`, `plate`, `vin` | identifiers |
@@ -112,6 +127,10 @@ their columns as text — they are small enough that normalizing them buys nothi
 | `operator` | municipal carrier / ФОП / licensed carrier name (**drifts** — see below) |
 | `okpocode` | carrier's ЄДРПОУ/ІПН — the **stable** operator identity. Carrier feed only |
 | `route` | municipal route id/name (carriers: `NULL`) |
+| `status` | `carrier`: licence status (`Видана ліцензіату`, `Анульована`…) · `municipal_fleet`: `використовується`… · `border_queue`: queue status |
+| `date_from`, `date_to` | `carrier`: licence start/end · `municipal_fleet`: on this route from/until · `border_queue`: entry/exit **date** of the crossing (time of day dropped) |
+| `place` | `border_queue` only: the crossing point (`Порубне – Сірет`) |
+| `first_seen`, `last_seen` | publisher snapshot dates the row was present in (see *Snapshot history*) |
 | `region` | source org, **not geography** (see gotchas) |
 | `source_kind` | `carrier` \| `municipal_fleet` \| `border_queue` |
 
@@ -132,25 +151,69 @@ the two apart, and near-identical names can be different companies
 Every table also has `id`, `source_id` (→ `source_file`), `row_hash` (dedup key).
 Indexes exist on `plate_norm` and `vin` for all three tables.
 
+### `source_file` — provenance
+One row per loaded source file: `id8` (dataset), `rel` (path under the repo),
+`kind`, `rows_in`/`rows_kept`, `loaded_at`, and **`published_at`** — the
+publisher's own `last_modified` date for that resource on data.gov.ua (falls
+back to the download date). Join `source_id` to it to date any row.
+
+### Snapshot history: `first_seen` / `last_seen` / `is_current`
+
+`registration_event` is an **operations log**: each row is an event with its own
+`oper_date`, loaded once, never revisited. Everything else is a **snapshot feed**
+— the publisher re-issues the whole list (the wanted list daily, the carrier
+register as 151 dumps, each council's roster now and then). Loading a snapshot
+never deletes anything; instead:
+
+- a row seen for the first time gets `first_seen = last_seen = published_at` of
+  that snapshot;
+- a row seen again only widens `last_seen` (or `first_seen`, if an older
+  snapshot is loaded later);
+- `stolen_vehicle.is_current` is recomputed after every load as
+  `last_seen = MAX(last_seen)` over the table — i.e. "present in the newest
+  wanted list we have".
+
+So `last_seen < MAX(last_seen)` on a stolen row means "dropped off the list after
+`last_seen`". For `fleet_vehicle` there is no `is_current` (the carrier register
+stopped being updated in 2025-03; "current" is meaningless there) — read
+`first_seen`/`last_seen` together with `date_from`/`date_to`.
+
 ## Data at a glance
 
 | table | rows | distinct plates | notes |
 |---|---|---|---|
-| `registration_event` | 24,258,249 | 16,393,017 | operations 2013-01-01 … 2026-06-30; 23.2M have a plate, 11.5M have a VIN; 532,004 have `power_kw` |
-| `stolen_vehicle` | 76,031 | 66,320 | 60,001 distinct VINs |
-| `fleet_vehicle` | 627,300 | 526,137 | carrier 570,878 · border_queue 48,565 · municipal 7,857 |
+| `registration_event` | 24,425,769 | 16,393,583 | operations 2013-01-01 … 2026-07-31; 23.2M have a plate, 11.7M have a VIN (6.4M distinct); 633,764 have `power_kw` |
+| `stolen_vehicle` | 76,076 | — | 73,498 `is_current=1` · 2,578 dropped off the list (МВС snapshot 2026-04-30 → Нацполіція 2026-08-25) |
+| `fleet_vehicle` | 721,581 | 526,148 | carrier 591,897 (47,321 VINs with >1 licence period) · border_queue 121,570 dated crossings · municipal 8,114 |
 
-`fleet_vehicle` is ~14.8k rows smaller than the previous build and that is a fix,
-not a loss: **0 distinct VINs and +5 distinct plates**. The carrier feed shed
-15,492 rows that were the same vehicle under a renamed operator (now deduped on
-`okpocode`), 52 junk-plate rows with no VIN were dropped, and 752 real vehicles
-were added — 483 from a wrongly-excluded source and 269 recovered where a model
-column had been mistaken for the plate column.
+Built 2026-08-25 (`db_meta.built_at`). `fleet_vehicle` grew from 627k because a
+row is now a *(vehicle, operator, validity)* relationship rather than a
+*(vehicle, operator)* pair, and each border crossing is its own dated sighting;
+distinct plates are unchanged (+11).
 
-Storage: 1,270,523 pages × 4,096 B. `registration_event` plus its two indexes and
+Storage: 1,323,528 pages × 4,096 B (5.4 GB). `registration_event` plus its two indexes and
 its `row_hash` unique index is ~92% of the file; `row_hash` overall is ~20-25%.
 `freelist_count` is 0, so **`VACUUM` would reclaim nothing** — don't bother.
 `PRAGMA integrity_check` (full, not quick) returns `ok` in 392 s.
+
+### `vehicle_timeline` — one query for "everything about this plate / VIN"
+A `UNION ALL` view over the three fact tables with a common shape:
+`what` (`registration` · `stolen` · `carrier` · `municipal_fleet` · `border_queue`),
+`date`, `plate_norm`, `plate`, `vin`, `detail`, `brand`, `model`, `make_year`,
+`status`, `date_to`, `first_seen`, `last_seen`, `is_current`, `src_table`, `src_id`.
+SQLite pushes the `WHERE` into every branch, so it is three index hits, not a scan:
+
+```sql
+SELECT what, date, plate, vin, detail, status, date_to, is_current
+FROM vehicle_timeline WHERE plate_norm = :P ORDER BY date;      -- or WHERE vin = :VIN
+```
+`date` is the best each source has: `oper_date`; `seizure_date` (else
+`insert_date`); `date_from` (else the first snapshot the row appeared in).
+
+### `db_meta` — what build is this
+`key/val` pairs: `built_at`, `schema_version`, `plate_norm_rule`,
+`newest_source_<kind>` (the newest publisher date loaded per feed). Read it
+first when you receive a copy of the file.
 
 ## Example queries
 
@@ -169,15 +232,21 @@ ORDER BY r.oper_date DESC, r.id DESC;
 --   row[0] = latest known identity. >1 distinct vin  ⇒  plate re-used on
 --   different cars (surface this as a warning).
 
--- 2) Is it wanted/stolen?  (by plate, and by any VIN the plate has)
-SELECT brand, model, color, seizure_date, organ_unit
-FROM stolen_vehicle WHERE plate_norm = :P;
+-- 2) Is it wanted/stolen — now, or ever?  (by plate, and by any VIN the plate has)
+SELECT is_current, seizure_date, insert_date, first_seen, last_seen,
+       brand, model, color, organ_unit, vin
+FROM stolen_vehicle WHERE plate_norm = :P
+ORDER BY is_current DESC, last_seen DESC;
+-- is_current=1 -> wanted in the latest list. is_current=0 -> WAS wanted
+-- (first_seen..last_seen), dropped off since: recovered car, or re-used plates.
 -- stronger: also match VINs found in step 1
 SELECT * FROM stolen_vehicle WHERE vin IN (:vin1, :vin2, ...);
 
--- 3) Operator / route / carrier / border sightings
-SELECT operator, route, region, source_kind, brand, model, seats, vin
-FROM fleet_vehicle WHERE plate_norm = :P;
+-- 3) Operator history / route / carrier / border sightings, in time order
+SELECT source_kind, operator, okpocode, route, place, status,
+       date_from, date_to, first_seen, last_seen, brand, model, seats, vin
+FROM fleet_vehicle WHERE plate_norm = :P
+ORDER BY coalesce(date_from, first_seen);
 
 -- 4) Lookup by VIN instead of plate (works across all three tables)
 SELECT * FROM registration_event WHERE vin = :VIN ORDER BY oper_date DESC;
@@ -240,10 +309,12 @@ copy its logic or hit its HTTP API: `GET /api/lookup?plate=<raw plate>`.
   (`(1204) Криворізьке ВРЕР` → `Центр 1242` → `ТСЦ 1242`). The registry's own
   `dep_code` does **not** fix this — the code was reissued at the same boundary
   the name changed (1242 → 12241), which is why it is deliberately not ingested.
-- **Only `reestrtz02.07.2026.csv` has no plate column** (~900k rows, the newest
-  data): its export folds the operation into one SQL-expression column and omits
-  `N_REG_NEW`, `OPER_CODE` and `REG_ADDR_KOATUU` entirely. The other `reestrtz*`
-  years (2022–2025) DO have plates. Those ~900k rows are VIN-searchable only.
+- **The 2026 exports (`reestrtz02.07.2026.csv`, `reestrtz_07.2026.csv`) have no
+  plate column** — 1.2M rows, the newest data: their export folds the operation
+  into one SQL-expression column and omits `N_REG_NEW`, `OPER_CODE` and
+  `REG_ADDR_KOATUU`. The other `reestrtz*` years (2022–2025) DO have plates.
+  Those rows are VIN-searchable only; 589,854 of them link to an earlier plate
+  through the VIN, which is why a plate lookup must widen to the VINs it finds.
 - **Measurements are NULL when not reported, never 0.** `capacity_cc`,
   `own_weight`, `total_weight`, `seats` reject 0/negative/absurd values at load —
   the fleet feed publishes `own_weight: 0` for ~326k rows meaning "not reported",

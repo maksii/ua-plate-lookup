@@ -77,9 +77,30 @@ def find_plate(s):
         return whole
     if s is None:
         return None
+    std = find_plates(s)
+    if std:
+        return std[-1]
     hits = [p for p in (norm_plate(t) for t in re.split(r"[\s,;|]+", str(s)))
             if plausible_plate(p)]
     return hits[-1] if hits else None
+
+
+# Standard 2004+ format LL DDDD LL, tolerant of the spaces councils type inside
+# it ('АС 5258 ВВ'). Anchored so 'FC9003HX' inside a VIN-like run can't match.
+STD_PLATE = re.compile(r"(?<![A-Z0-9])([A-Z]{2}) ?(\d{4}) ?([A-Z]{2})(?![A-Z0-9])")
+
+
+def find_plates(s):
+    """EVERY standard-format plate in a cell, in order. Kovel-style rosters put
+    a whole route's fleet in one cell ('БАЗ, А079.14, АС 5258 ВВ, 20/19 | БАЗ,
+    А079.14, АС 5259 ВВ, 20/19'): token-splitting saw 'АС','5258','ВВ' as three
+    non-plates and returned the model code 'A07914' instead. Empty list when
+    the cell holds no standard plate (old-format/trailer plates still go
+    through find_plate's token fallback)."""
+    if s is None:
+        return []
+    folded = "".join(CYR2LAT.get(ch, ch) for ch in str(s).upper())
+    return [a + d + b for a, d, b in STD_PLATE.findall(folded)]
 
 
 def clean(s):
@@ -161,7 +182,7 @@ def to_date(s):
     s = clean(s)
     if s is None:
         return None
-    s = s.split("T")[0].strip()
+    s = s.split("T")[0].split(" ")[0].strip()   # '2025-07-04 03:38' (border queue)
     m = re.match(r"^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$", s)      # yyyy-mm-dd
     if m:
         y, mo, d = map(int, m.groups())
@@ -181,6 +202,12 @@ def to_date(s):
 
 
 def demo():
+    # bundled multi-vehicle cells: every plate, spaces inside the plate joined
+    cell = "БАЗ, А079.14, АС 5258 ВВ, 20/19 | Volkswagen Crafter, FC 9003 НХ, 18/4"
+    assert find_plates(cell) == ["AC5258BB", "FC9003HX"], find_plates(cell)
+    assert find_plate(cell) == "FC9003HX"          # no longer the model code
+    assert find_plate("БАЗ А079.32 ВІ3953АА") == "BI3953AA"
+    assert find_plates("WBAKV210300R24692") == []  # a VIN is not two plates
     assert norm_plate("А Т1142АА") == "AT1142AA"      # Cyrillic + space
     assert norm_plate("AT1142AA") == "AT1142AA"        # already Latin -> same key
     assert norm_plate("ВН7469ОХ") == "BH7469OX"        # Cyrillic В,Н,О,Х

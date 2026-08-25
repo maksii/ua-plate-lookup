@@ -2,8 +2,12 @@
 
 Each dataset folder gets one report at `docs/folders/<id8>.json`. Agents write
 it; the checklist (`script/check_reports.py`) validates it; the ETL
-(`script/etl.py`) reads its `field_map`s to load data. This file is the
-contract between all three.
+(`script/etl.py`) uses it for **scope and routing only** — `in_scope`,
+`dataset_kind`, per-file `in_scope`/`sheet`. `field_map` is documentation:
+column resolution is deterministic (`extract.py` maps for the government
+feeds, `resolve.py` header synonyms + value-detected plate column for municipal
+files) and gate B (`validate_mappings.py`) proves it against the real bytes.
+See `docs/PIPELINE.md`.
 
 ## Target unified vocabulary
 
@@ -40,6 +44,11 @@ maps to `null` (dropped).
 | `seizure_date` | date reported stolen/wanted                         | illegalseizuredate |
 | `organ_unit`   | police unit that filed the wanted record            | organunit |
 | `stolen`       | boolean: this record means the vehicle is wanted    | (implied by dataset) |
+| `insert_date`  | when the record entered the wanted register         | insertdate |
+| `status`       | status of the operator relationship / licence       | status, licstatus, Статус |
+| `date_from`    | start of that relationship (licence start, on route from, border entry) | licstartdate, dateFrom, entryDateTime |
+| `date_to`      | its end (licence end, on route until, border exit)  | licenddate, dateUntil, exitDateTime |
+| `place`        | where (border crossing point)                       | crossingName |
 
 Owner personal **names**, addresses, procurement sums, tariffs, aggregate
 statistics, org registries, tech-inspection-centre lists → **out of scope**

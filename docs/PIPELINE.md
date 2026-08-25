@@ -19,12 +19,25 @@ org registries, route tables and spec-equipment lists **without a plate**.
 ## The pipeline (run in order)
 
 ```bash
+# 0. Mirror data.gov.ua (resumable). --diff is a dry run that lists what is
+#    NEW / CHANGED upstream and EXTRA locally, using CKAN's size/last_modified;
+#    the real run then skips every unchanged resource without touching it and
+#    only unzips what it downloaded (so the ETL's mtime delta key stays valid).
+python script/datagovua_fetch.py --diff
+python script/datagovua_fetch.py
+
 # 1. Inventory every dataset folder + file  ->  docs/inventory.json
 python script/inventory.py plates
 
 # 2. (one-time) characterise each folder with parallel agents -> docs/folders/<id8>.json
 #    Orchestrated by the workflow; see script/characterize.workflow.js.
 #    Reports carry scope (in/out), dataset_kind, encoding/sheet hints per file.
+
+# 2b. Files that appear in an already-characterised folder on a later fetch
+#    (a new monthly registry export, a council's new roster) do NOT need the
+#    workflow: peek them, then list them in fix_reports.py (file_add / NEW_FILES)
+#    or, for a brand-new folder, write docs/folders/<id8>.json by hand — gate B
+#    below is what proves the mapping either way.
 
 # 3. Apply the reviewed manual fixes (idempotent, encodes every hand decision)
 python script/fix_reports.py
@@ -75,11 +88,27 @@ the query identically.
 ## Delta sync
 
 `etl.py` is idempotent and incremental:
-- **file level**: a source file whose `(rel, bytes)` is unchanged is skipped;
-  a changed/new file is re-read.
+- **file level**: a source file whose `(rel, bytes, mtime)` is unchanged is
+  skipped; a changed/new file is re-read. A refreshed feed republished under the
+  same name (`carswanted.json`) keeps its `source_file.id`, so rows loaded from
+  its earlier versions keep their provenance.
 - **row level**: every row carries a `row_hash` (UNIQUE, `INSERT OR IGNORE`), so
   overlapping yearly files and duplicate download copies never double-count.
 Re-run `python script/etl.py` any time to fold in new/updated files.
+
+## Snapshot feeds are history, not state
+
+Only the registry is an operations log. The wanted list, the carrier register,
+the border queue and the municipal rosters are re-published whole, so the ETL
+never deletes their rows: each row carries `first_seen`/`last_seen` (the
+publisher snapshot dates it was present in, from `source_file.published_at`,
+which the fetcher records from CKAN into `_resources.json`) and
+`stolen_vehicle.is_current` marks presence in the newest wanted list. The
+validity columns the feeds publish (`status`, `date_from`, `date_to`, `place`)
+are part of the fleet row identity, so a renewed licence or a later crossing is
+a new row. After changing a map or the hash, reload a kind from scratch with
+`python script/etl.py --rebuild carrier municipal_fleet stolen` — the registry
+is untouched.
 
 ## Lookup semantics
 
@@ -100,10 +129,22 @@ Given a plate → `plate_norm`:
 
 ## Known limitations
 
-- Exactly **one** registry export lacks a plate column: `reestrtz02.07.2026.csv`
-  (published twice as byte-identical twins). Measured across all 32 registry
-  files — 2013-2025 all carry `N_REG_NEW`. Conversely `VIN` only appears from the
-  2021 export onward, which is why ~11.5M of 24.2M rows have a VIN.
+- The 2026 registry exports (`reestrtz02.07.2026.csv`, superseded upstream by
+  `reestrtz_07.2026.csv` on 2026-08-19) lack a plate column: rows keep on VIN
+  only. 2013-2025 all carry `N_REG_NEW`. Conversely `VIN` only appears from the
+  2021 export onward, which is why roughly half the registry rows have a VIN.
+- `results/plates/` holds more registry/carrier files than data.gov.ua lists
+  today. Two different reasons, told apart by sha1 on 2026-08-25:
+  36 files are **byte-identical second downloads** (the first mirror run fetched
+  three datasets twice — unstable CKAN page order plus a `unique()` that treated
+  an existing file as a name collision, both fixed in `datagovua_fetch.py`);
+  they are listed in `fix_reports.TWINS`, excluded from the ETL, and safe to
+  delete. The other **130 carrier snapshots are distinct content that the
+  publisher has since removed** from the dataset (151 resources remain upstream);
+  they stay in scope — they are history nobody can re-download. `--diff` shows
+  both groups as EXTRA.
+- The stolen tables are append-only snapshots: a vehicle removed from the
+  wanted list upstream is still in `stolen_vehicle` from the earlier load.
 - `region_koatuu` is stored as the raw KOATUU code (no code→name table yet).
 - WARN files in gate B are sources with **no road plate to find**: municipal
   electric transport keyed by depot number, and templates whose plate column

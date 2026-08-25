@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import reader
 from resolve import detect_header, resolve_header
 from catalog import real_path
-from normalize import norm_plate, plausible_plate, find_plate
+from normalize import norm_plate, plausible_plate, find_plate, find_plates
 
 # --- fixed government schemas (verified by inspecting the real headers) -----
 REG_MAP = {
@@ -52,6 +52,9 @@ STOLEN_MAP = {
     "enginenumber": "engine_no", "brand": "brand", "brandmodel": "brand_model",
     "model": "model", "color": "color", "cartype": "kind",
     "illegalseizuredate": "seizure_date", "organunit": "organ_unit",
+    # when the record entered the wanted register (distinct from the seizure
+    # date, often months later) — the earliest date a lookup could have flagged it
+    "insertdate": "insert_date",
 }
 CARRIER_MAP = {
     "vhclnum": "plate", "vchlvin": "vin", "vhclvendorid": "brand",
@@ -65,6 +68,13 @@ CARRIER_MAP = {
     # operator -> must NOT merge). Only this code can tell those apart; matching
     # on operator TEXT gets both directions wrong.
     "okpocode": "okpocode",
+    # licence validity = the period this vehicle was operated by this carrier.
+    # Without it a 302-snapshot feed collapses to "was with X at some point".
+    "licstatus": "status", "licstartdate": "date_from", "licenddate": "date_to",
+    # DELIBERATELY NOT MAPPED: licissuedate (issue vs start differ by days),
+    # vhclstatus ('Звичайний' on ~all rows), loadcap (0 on ~all rows), and the
+    # certificate/tax document numbers (certtypeid, vhclserie, docnum, cert*,
+    # tax*) — document identifiers, not vehicle history.
 }
 
 
@@ -178,13 +188,19 @@ def _municipal(path, ext, fo, limit):
             if i < data_start:
                 continue
             out = {canon: (row[ci] if ci < len(row) else None) for ci, canon in cmap.items()}
-            if out.get("plate") is not None:   # unbundle '<brand> <model> <plate>' cells
-                out["plate"] = find_plate(out["plate"])
-            if any(v not in (None, "") for v in out.values()):
-                yield out
-                yielded += 1
-                if limit is not None and yielded >= limit:
-                    return
+            # unbundle '<brand> <model> <plate>' cells; a cell listing a whole
+            # route's fleet ('... АС 5258 ВВ ... | ... АС 5259 ВВ ...') becomes
+            # one row per plate, all sharing the row's other columns.
+            plates = [None]
+            if out.get("plate") is not None:
+                plates = find_plates(out["plate"]) or [find_plate(out["plate"])]
+            for p in plates:
+                rec = dict(out, plate=p) if "plate" in out else out
+                if any(v not in (None, "") for v in rec.values()):
+                    yield rec
+                    yielded += 1
+                    if limit is not None and yielded >= limit:
+                        return
 
 
 def extract_file(id8, fo, kind, limit=None):
@@ -227,6 +243,8 @@ def demo():
     bundled = [["№118", "БАЗ А079.32 ВІ3953АА"], ["№117", "ГАЛАЗ 3207.05 ВІ0441НІ"],
                ["№117", "РУТА 20 ВІ2386АА"], ["№116", "БАЗ А079.14 ВІ2411АА"]]
     assert _plate_col_by_value(bundled, 0, {1: "brand"}) == 1
+    # 68893cef (Kovel): a route's whole fleet in one cell -> one row per plate
+    assert find_plates("БАЗ, А079.14, АС 5258 ВВ, 20/19 | БАЗ, А079.14, АС 5259 ВВ, 20/19")         == ["AC5258BB", "AC5259BB"]
     # columns proven present in the real sources but previously dropped
     assert REG_MAP["power_kwt"] == "power_kw"     # 2026 export only
     assert CARRIER_MAP["okpocode"] == "okpocode"  # stable legal-entity id

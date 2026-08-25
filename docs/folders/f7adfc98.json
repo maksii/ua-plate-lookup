@@ -1,0 +1,38 @@
+{
+ "id8": "f7adfc98",
+ "title": "Відомості про транспортні засоби, які обслуговують пасажирські автобус",
+ "rel_path": "results/plates/Горішньоплавнівська міська рада Кременчуцького району Полтавської обла/Відомості про транспортні засоби, які обслуговують пасажирські автобус [f7adfc98]",
+ "in_scope": true,
+ "dataset_kind": "municipal_fleet",
+ "scope_reason": "standard municipal vehicles.csv template: plate, VIN, brand, model, year, operator, route, capacity",
+ "region_hint": "Горішні Плавні",
+ "files": [
+  {
+   "rel": "vehicles.csv",
+   "ext": ".csv",
+   "in_scope": true,
+   "skip_reason": null,
+   "format": "delimited-text",
+   "encoding": "utf-8-sig",
+   "delimiter": ",",
+   "sheet": null,
+   "header_row": 0,
+   "data_starts_row": 1,
+   "layout": "flat",
+   "record_grain": "one row per vehicle",
+   "field_map": {
+    "plate": "vehicleNumber",
+    "vin": "vehicleVin",
+    "kind": "bodyType",
+    "brand": "brand",
+    "model": "model",
+    "make_year": "year",
+    "operator": "agencyName",
+    "route": "routeId",
+    "seats": "capacity"
+   },
+   "quirks": "uid column duplicates the plate; BOM on first header"
+  }
+ ],
+ "notes": "written 2026-08-25 from the data.gov.ua refetch (peek.py + gate B), not by the characterize workflow"
+}

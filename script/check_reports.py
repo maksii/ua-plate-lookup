@@ -21,7 +21,7 @@ VOCAB = {
     "color", "kind", "body", "purpose", "fuel", "capacity_cc", "seats",
     "own_weight", "total_weight", "oper_code", "oper_name", "oper_date", "dep",
     "region_koatuu", "person_type", "operator", "route", "seizure_date",
-    "organ_unit", "stolen",
+    "organ_unit", "stolen", "insert_date", "status", "date_from", "date_to", "place",
 }
 KINDS = {"national_registry", "stolen", "carrier", "municipal_fleet", "other"}
 

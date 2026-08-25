@@ -3,8 +3,11 @@
 Ukrainian license plate → what car is it, where has it been registered, is it
 stolen, who operates it. Built entirely from **public [data.gov.ua](https://data.gov.ua)
 open data**: ~118 datasets are mirrored, parsed and folded into one SQLite
-lookup DB (`results/vehicles.db`, ~5 GB, ~24M registration events), with a
-small stdlib-only web UI on top.
+lookup DB (`results/vehicles.db`, ~5.4 GB, 24.4M registration events + wanted
+history + 722k operator relationships), with a small stdlib-only web UI on top.
+History, not state: a wanted vehicle that was later recovered stays in the DB
+with `is_current=0`; one query on the `vehicle_timeline` view returns everything
+known about a plate or VIN in date order (see `DATABASE.md`).
 
 The hard part is not the size — it's that plates are written in Cyrillic
 letters that look identical to Latin ones. Everything is matched on a
@@ -27,7 +30,8 @@ Out of scope and never loaded: owner names and addresses.
 ```bash
 pip install -r requirements.txt
 
-python script/datagovua_fetch.py          # mirror data.gov.ua -> results/plates/ (~58 GB)
+python script/datagovua_fetch.py --diff   # dry run: what is NEW/CHANGED upstream vs the local mirror
+python script/datagovua_fetch.py          # mirror data.gov.ua -> results/plates/ (~29 GB); reruns fetch only the diff
 python script/inventory.py plates         # -> docs/inventory.json
 python script/fix_reports.py              # apply reviewed manual dataset fixes
 python script/check_reports.py            # gate A (structure)   -> must print RED 0

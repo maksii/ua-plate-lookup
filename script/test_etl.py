@@ -47,6 +47,32 @@ def test_okpocode_dedup():
     assert m["row_hash"] != n["row_hash"]
 
 
+def test_seen_window_and_is_current():
+    """Snapshot feeds never delete: a row present in snapshots A and B keeps
+    first_seen=A/last_seen=B; one that vanishes stays with last_seen=A and
+    is_current=0. Exercises the real ON CONFLICT upsert against a temp DB."""
+    path = os.path.join(tempfile.mkdtemp(), "t.db")
+    con = etl.open_db(path, reset=True)
+    cols = etl.COLS["stolen_vehicle"] + ["row_hash", "source_id", "first_seen", "last_seen"]
+    sql = (f"INSERT INTO stolen_vehicle({','.join(cols)}) VALUES({','.join('?'*len(cols))}) "
+           "ON CONFLICT(row_hash) DO UPDATE SET first_seen=min(first_seen, excluded.first_seen), "
+           "last_seen=max(last_seen, excluded.last_seen) "
+           "WHERE excluded.first_seen < first_seen OR excluded.last_seen > last_seen")
+    ctx = {"id8": "x", "region": "x", "source_kind": "stolen"}
+    a = etl.build_row({"plate": "AA1111AA", "seizure_date": "2024-01-01"}, "stolen_vehicle", ctx)
+    b = etl.build_row({"plate": "BB2222BB", "seizure_date": "2024-02-02"}, "stolen_vehicle", ctx)
+    con.executemany(sql, [a + (1, "2026-07-17", "2026-07-17"), b + (1, "2026-07-17", "2026-07-17")])
+    con.executemany(sql, [a + (2, "2026-08-25", "2026-08-25")])          # B vanished
+    con.execute("UPDATE stolen_vehicle SET is_current = "
+                "(last_seen = (SELECT max(last_seen) FROM stolen_vehicle))")
+    got = {r[0]: r[1:] for r in con.execute(
+        "SELECT plate_norm, first_seen, last_seen, is_current, source_id FROM stolen_vehicle")}
+    assert got["AA1111AA"] == ("2026-07-17", "2026-08-25", 1, 1), got
+    assert got["BB2222BB"] == ("2026-07-17", "2026-07-17", 0, 1), got
+    assert con.execute("SELECT COUNT(*) FROM stolen_vehicle").fetchone()[0] == 2
+    con.close()
+
+
 def test_power_kw():
     """POWER_KWT was present in the 2026 export and mapped to nothing."""
     d = new_dims = _Dims()
@@ -99,6 +125,7 @@ def test_delta_sync_notices_same_size_edit():
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     test_okpocode_dedup()
+    test_seen_window_and_is_current()
     test_power_kw()
     test_delta_sync_notices_same_size_edit()
     print("etl tests OK")

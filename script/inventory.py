@@ -36,6 +36,7 @@ def dataset_folders(category_root):
 def scan_folder(folder):
     files = []
     for dp, dn, fnames in os.walk(folder):
+        dn[:] = [d for d in dn if d != "_history"]   # superseded snapshots, see datagovua_fetch.py
         for fn in fnames:
             full = os.path.join(dp, fn)
             rel = os.path.relpath(full, folder).replace("\\", "/")
@@ -44,7 +45,7 @@ def scan_folder(folder):
                 size = os.path.getsize(full)
             except OSError:
                 size = -1
-            if fn == "_info.md":
+            if fn in ("_info.md", "_resources.json"):
                 kind = "info"
             elif ext == ".zip":
                 kind = "archive"

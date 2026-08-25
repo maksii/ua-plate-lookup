@@ -20,7 +20,14 @@ import re
 SYN = [
     ("route",      ["маршрут", "route"]),
     ("operator",   ["перевізник", "agency_name", "agencyname", "agency name",
-                    "власник", "підприємств", "балансоутримувач"]),
+                    "carriername", "власник", "підприємств", "балансоутримувач"]),
+    # validity of the operator relationship / the sighting. Standard template:
+    # status + dateFrom/dateUntil of the vehicle on the route; border e-queue:
+    # entry/exit time and crossing point. These used to be in IGNORE.
+    ("status",     ["status", "статус"]),
+    ("date_from",  ["datefrom", "entrydatetime", "дата початку"]),
+    ("date_to",    ["dateuntil", "exitdatetime", "дата закінчення"]),
+    ("place",      ["crossingname", "пункт пропуску"]),
     ("plate",      ["номерний знак", "державний номер", "держ. номер", "держномер",
                     "реєстраційний номер", "реєстрацій", "номер транспортн",
                     "номер машини", "номер тз", "vehicle_number", "vehiclenumber",
@@ -35,13 +42,14 @@ SYN = [
     ("seats",      ["пасажиром", "місткіст", "місць", "seats", "numseats",
                     "passenger", "capacity"]),
     ("kind",       ["тип транспорт", "тип тз", "вид тз", "cartype", "bodytype",
-                    "vhcltype", "тип, марка", "тип техн", "тип, марка і модель",
-                    "характеристика"]),
+                    "vhcltype", "vehicletype", "тип, марка", "тип техн",
+                    "тип, марка і модель", "характеристика"]),
 ]
 # columns we deliberately ignore even if present (not car-identity)
-IGNORE = ["№ п/п", "з/п", "кількість", "графік", "статус", "status", "datefrom",
-          "dateuntil", "wheelchair", "lowfloor", "bikes", "uid", "agency_id",
-          "agencyid", "ідентифікатор", "тариф", "вартість", "знос", "інвентарн"]
+IGNORE = ["№ п/п", "з/п", "кількість", "графік", "wheelchair", "lowfloor", "bikes",
+          "uid", "agency_id", "agencyid", "ідентифікатор", "тариф", "вартість",
+          "знос", "інвентарн", "createddatetime", "aproveddatetime", "permitdatetime",
+          "cancellationdatetime"]
 
 
 def nkey(s):
