@@ -25,6 +25,7 @@ Usage:
 import os, sys, json, glob, sqlite3, hashlib, time, argparse, functools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import extract
+from canon import canon_row, flush_changes
 from catalog import real_path, folder_path, _index
 from normalize import (norm_plate, plausible_plate, clean, clean_vin, split_oper,
                        to_int, pos_int, to_year, to_date)
@@ -201,11 +202,12 @@ def build_row(rec, table, ctx, dims=None):
         # idempotency/delta-sync.
         h = rhash(pn, vin, d["oper_code"], d["oper_name"], d["oper_date"], d["brand"],
                   d["model"], d["make_year"], d["region_koatuu"])
+        canon_row(d)          # AFTER the hash: one spelling per brand/model/colour/..., see canon.py
         for c in DIM_COLS:
             d[c + "_id"] = dims.id(c, d.pop(c))
     elif table == "stolen_vehicle":
-        d = dict(common, chassis_no=clean(rec.get("chassis_no")),
-                 engine_no=clean(rec.get("engine_no")),
+        d = dict(common, chassis_no=clean_vin(rec.get("chassis_no")),   # '0' / '*' / '0000…' are not numbers
+                 engine_no=clean_vin(rec.get("engine_no")),
                  seizure_date=to_date(rec.get("seizure_date")),
                  organ_unit=clean(rec.get("organ_unit")), source_kind=ctx["source_kind"],
                  insert_date=to_date(rec.get("insert_date")))
@@ -219,6 +221,7 @@ def build_row(rec, table, ctx, dims=None):
         # duplication. The identifiers below match exactly across the two feeds
         # (only brand/model field-splitting differs, and those aren't hashed).
         h = rhash(pn, vin, d["chassis_no"], d["engine_no"], d["seizure_date"])
+        canon_row(d)
     else:  # fleet_vehicle
         d = dict(common, body=clean(rec.get("body")), fuel=clean(rec.get("fuel")),
                  seats=pos_int(rec.get("seats"), 300),
@@ -245,6 +248,7 @@ def build_row(rec, table, ctx, dims=None):
         # the same vehicle on the same route across 300 snapshots is still one.
         h = rhash(pn, vin, d["brand"], d["model"], d["okpocode"] or d["operator"],
                   d["route"], ctx["id8"], d["status"], d["date_from"], d["date_to"], d["place"])
+        canon_row(d)          # also lifts a body style out of the carrier feed's type column
     return tuple(d[c] for c in COLS[table]) + (h,)
 
 
@@ -346,6 +350,7 @@ def load_file(con, id8, fo, kind, ctx, dims):
     if batch:
         con.executemany(sql, batch)
     con.execute("UPDATE source_file SET rows_in=?, rows_kept=? WHERE id=?", (n_in, n_keep, src_id))
+    flush_changes(con)        # raw spelling -> canonical, so search by the old value still works
     con.commit()
     return (n_in, n_keep)
 

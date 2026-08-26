@@ -154,6 +154,9 @@ def _municipal(path, ext, fo, limit):
                 c = resolve_header(k)
                 if c and c not in out:
                     out[c] = v
+            seated = next((v for k, v in rec.items() if "seated" in str(k).lower() or "сидін" in str(k).lower()), None)
+            if seated is not None:
+                out["seats"] = seated                              # capacity_seated, not total capacity
             if out:
                 yield out
         return

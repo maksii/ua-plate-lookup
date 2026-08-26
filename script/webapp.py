@@ -23,6 +23,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from normalize import norm_plate, plausible_plate
+import canon as canon_mod
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.path.join(ROOT, "results", "vehicles.db")
@@ -46,8 +47,13 @@ SV = ("SELECT plate,vin,brand,model,color,kind,seizure_date,organ_unit,source_ki
 EV = ("SELECT r.oper_date, n.val AS oper_name, r.oper_code, r.plate, r.vin, r.brand, "
       "r.model, r.make_year, c.val AS color, k.val AS kind, b.val AS body, "
       "f.val AS fuel, p.val AS purpose, d.val AS dep, r.capacity_cc, "
-      "r.own_weight, r.total_weight, r.region_koatuu, r.person_type "
+      "r.own_weight, r.total_weight, r.region_koatuu, r.person_type, "
+      # КОАТУУ -> place name: exact code, else its raion (substr 1-5), else oblast
+      "coalesce(k1.full_name, k2.full_name, k3.name) AS region_name "
       "FROM registration_event r "
+      "LEFT JOIN dim_koatuu k1 ON k1.code = r.region_koatuu "
+      "LEFT JOIN dim_koatuu k2 ON k2.code = substr(r.region_koatuu,1,5)||'00000' "
+      "LEFT JOIN dim_koatuu k3 ON k3.code = substr(r.region_koatuu,1,2)||'00000000' "
       "LEFT JOIN dim_oper_name n ON n.id = r.oper_name_id "
       "LEFT JOIN dim_color c ON c.id = r.color_id "
       "LEFT JOIN dim_kind  k ON k.id = r.kind_id "
@@ -55,7 +61,7 @@ EV = ("SELECT r.oper_date, n.val AS oper_name, r.oper_code, r.plate, r.vin, r.br
       "LEFT JOIN dim_fuel  f ON f.id = r.fuel_id "
       "LEFT JOIN dim_purpose p ON p.id = r.purpose_id "
       "LEFT JOIN dim_dep   d ON d.id = r.dep_id WHERE ")
-FV = ("SELECT plate,vin,brand,model,make_year,kind,seats,operator,route,region,"
+FV = ("SELECT plate,vin,brand,model,make_year,kind,body,seats,operator,route,region,"
       "source_kind,status,date_from,date_to,place,first_seen,last_seen "
       "FROM fleet_vehicle WHERE ")
 
@@ -75,7 +81,10 @@ def lookup(q, mode="auto"):
     q = (q or "").strip()
     if not q:
         return {"query": q, "error": "empty query"}
-    pn, vin = norm_plate(q), re.sub(r"[^A-Z0-9]", "", q.upper()) or None
+    pn, vin = norm_plate(q), re.sub(r"[^A-Z0-9А-ЯІЇЄҐ]", "", q.upper()) or None
+    # VINs are stored as published; ~8k registry rows carry Cyrillic look-alikes
+    # ('ВАЗ21010066329'), so query both readings of the string
+    vins_q = tuple({vin, norm_plate(vin) or vin, "".join(canon_mod.LAT2CYR.get(c, c) for c in vin)}) if vin else ()
     want_vin = mode == "vin" or (mode == "auto" and _looks_like_vin(q))
     t0 = time.time()
     c = con()
@@ -88,9 +97,10 @@ def lookup(q, mode="auto"):
             stolen = rows(c, SV + "plate_norm=? LIMIT 100", (pn,))
             matched = "plate" if (events or fleet or stolen) else None
         if matched is None and vin:                       # VIN path / fallback
-            e2 = rows(c, EV + "r.vin=? ORDER BY r.oper_date DESC, r.id DESC LIMIT 300", (vin,))
-            f2 = rows(c, FV + "vin=? LIMIT 100", (vin,))
-            s2 = rows(c, SV + "vin=? LIMIT 100", (vin,))
+            ph = ",".join("?" * len(vins_q))
+            e2 = rows(c, EV + f"r.vin IN ({ph}) ORDER BY r.oper_date DESC, r.id DESC LIMIT 300", vins_q)
+            f2 = rows(c, FV + f"vin IN ({ph}) LIMIT 100", vins_q)
+            s2 = rows(c, SV + f"vin IN ({ph}) LIMIT 100", vins_q)
             if e2 or f2 or s2:
                 events, fleet, stolen, matched = e2, f2, s2, "vin"
         # widen the stolen check to every VIN this plate has ever carried
@@ -450,17 +460,18 @@ function render(d){
      h+=`<div style=margin-bottom:10px><span class=tag>${E(t)}</span> ${E(f.operator||'')}
      ${f.route?'· маршрут '+E(f.route):''} ${f.place?'· '+E(f.place):''} ${f.region?'· '+E(f.region):''}
      ${f.status?'· '+E(f.status):''}${per}
-     <br><span class=mut>${E(f.brand||'')} ${E(f.model||'')} ${f.seats?'· '+E(f.seats)+' місць':''}
+     <br><span class=mut>${E(f.brand||'')} ${E(f.model||'')} ${f.kind?'· '+E(f.kind):''}${f.body?' / '+E(f.body):''} ${f.seats?'· '+E(f.seats)+' місць':''}
      ${f.vin?'· VIN '+E(f.vin):''} · у джерелі ${E(f.first_seen||'?')} → ${E(f.last_seen||'?')}</span></div>`}
    h+='</div>'}
  h+=`<div class=card><h2>Історія реєстрації (${d.n_events})</h2>`;
  if(d.n_events){if(d.vins.length>1)h+=`<p class=mut>⚑ Цей номер був на ${d.vins.length} різних ТЗ (VIN).</p>`;
    h+=`<div class=scroll><table><tr><th>Дата</th><th>Операція</th><th>ТЗ</th><th>Рік</th>
-     <th>Колір</th><th>VIN</th><th>Сервісний центр</th></tr>`;
+     <th>Колір</th><th>VIN</th><th>Регіон</th><th>Сервісний центр</th></tr>`;
    for(const e of d.events)h+=`<tr><td>${E(e.oper_date||'')}</td>
      <td>${E(e.oper_code||'')} ${E(e.oper_name||'')}</td>
      <td>${E(e.brand||'')} ${E(e.model||'')}</td><td>${E(e.make_year||'')}</td>
-     <td>${E(e.color||'')}</td><td><code>${E(e.vin||'')}</code></td><td>${E(e.dep||'')}</td></tr>`;
+     <td>${E(e.color||'')}</td><td><code>${E(e.vin||'')}</code></td>
+     <td title="${E(e.region_koatuu||'')}">${E(e.region_name||e.region_koatuu||'')}</td><td>${E(e.dep||'')}</td></tr>`;
    h+='</table></div>'}else h+="<p class=empty>Немає записів у реєстрі МВС за цим номером.</p>";
  return h+'</div>'}
 
@@ -500,6 +511,19 @@ class H(BaseHTTPRequestHandler):
                 self._json(catalog())
             elif u.path == "/api/examples":
                 self._json(examples())
+            elif u.path == "/api/canon":
+                # what canonical value a user-typed spelling means, plus every raw
+                # spelling that maps there: /api/canon?field=brand&q=Мерседес
+                field = (qs.get("field") or ["brand"])[0]
+                q = (qs.get("q") or [""])[0]
+                c = con()
+                try:
+                    canon_v = canon_mod.resolve(c, field, q, (qs.get("brand") or [None])[0])
+                    raws = rows(c, "SELECT raw, brand, rows FROM alias WHERE field=? AND canon IS ? "
+                                   "ORDER BY rows DESC LIMIT 50", (field, canon_v))
+                finally:
+                    c.close()
+                self._json({"field": field, "query": q, "canonical": canon_v, "aliases": raws})
             else:
                 self._send(404, b"not found", "text/plain")
         except Exception as e:

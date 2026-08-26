@@ -73,6 +73,22 @@ def test_seen_window_and_is_current():
     con.close()
 
 
+def test_canonical_spelling():
+    """Every load writes one spelling: 'VOLKSWAGEN  PASSAT' + 'PASSAT' -> VOLKSWAGEN / PASSAT,
+    'Mercedes - Benz' -> MERCEDES-BENZ, 'СЕДАН-B' -> СЕДАН, 'Тягач' -> ВАНТАЖНИЙ + body.
+    The hash is taken over the RAW values, so a re-load of the same file still dedups."""
+    d = _Dims()
+    raw = {"plate": "AA0001AA", "brand": "VOLKSWAGEN  PASSAT", "model": "PASSAT",
+           "body": "СЕДАН-B", "color": "ПОМАРАНЧЕВИЙ (ОРАНЖЕВИЙ)"}
+    a = build_row(dict(raw), "registration_event", CTX, d)
+    got = dict(zip(COLS["registration_event"] + ["row_hash"], a))
+    assert got["brand"] == "VOLKSWAGEN" and got["model"] == "PASSAT", got
+    assert d.seen.get(("body", "СЕДАН")) and d.seen.get(("color", "ОРАНЖЕВИЙ"))
+    assert a[-1] == build_row(dict(raw), "registration_event", CTX, _Dims())[-1]   # hash stable
+    f = _fleet({"plate": "BC8338CP", "brand": "Mercedes - Benz", "model": "SPRINTER", "kind": "Тягач"})
+    assert f["brand"] == "MERCEDES-BENZ" and f["kind"] == "ВАНТАЖНИЙ" and f["body"] == "СІДЛОВИЙ ТЯГАЧ", f
+
+
 def test_power_kw():
     """POWER_KWT was present in the 2026 export and mapped to nothing."""
     d = new_dims = _Dims()
@@ -125,6 +141,7 @@ def test_delta_sync_notices_same_size_edit():
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     test_okpocode_dedup()
+    test_canonical_spelling()
     test_seen_window_and_is_current()
     test_power_kw()
     test_delta_sync_notices_same_size_edit()

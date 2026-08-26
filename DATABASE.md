@@ -122,10 +122,11 @@ is another row. That is the history.
 | column | meaning |
 |---|---|
 | `plate_norm`, `plate`, `vin` | identifiers |
-| `brand`, `model`, `make_year`, `kind`, `seats`, `own_weight` | vehicle |
-| `body`, `color`, `fuel` | ⚠ **effectively always NULL** — see below |
+| `brand`, `model`, `make_year`, `kind`, `seats`, `own_weight` | vehicle. `seats` is the **seated** capacity in every source (the GTFS-style municipal template also publishes total and standing capacity; those are not loaded) |
+| `body` | body style: from the carrier feed's type column (`СІДЛОВИЙ ТЯГАЧ`, `ФУРГОН`, `МІКРОАВТОБУС`…), NULL where the source has none |
+| `color`, `fuel` | ⚠ NULL on ~99.9 % of rows — see below |
 | `operator` | municipal carrier / ФОП / licensed carrier name (**drifts** — see below) |
-| `okpocode` | carrier's ЄДРПОУ/ІПН — the **stable** operator identity. Carrier feed only |
+| `okpocode` | operator's ЄДРПОУ/ІПН — the **stable** operator identity. All carrier rows; municipal rows whose template carries `agencyId` (49 of 59 files); border rows with `carrierId` |
 | `route` | municipal route id/name (carriers: `NULL`) |
 | `status` | `carrier`: licence status (`Видана ліцензіату`, `Анульована`…) · `municipal_fleet`: `використовується`… · `border_queue`: queue status |
 | `date_from`, `date_to` | `carrier`: licence start/end · `municipal_fleet`: on this route from/until · `border_queue`: entry/exit **date** of the crossing (time of day dropped) |
@@ -134,10 +135,10 @@ is another row. That is the history.
 | `region` | source org, **not geography** (see gotchas) |
 | `source_kind` | `carrier` \| `municipal_fleet` \| `border_queue` |
 
-⚠ **`body` is NULL on 100% of rows** (0 of 642,092) and `color`/`fuel` are NULL on
-~99.9% (167 and 375 rows). No source feeding this table publishes a body column,
-and only a handful of municipal templates carry colour/fuel. Do not build on
-them; use `registration_event` (joined by `vin` or `plate_norm`) for those facts.
+⚠ `color`/`fuel` are NULL on ~99.9 % of fleet rows — only a handful of
+municipal templates carry them. `body` is filled on ~206 k rows from the
+carrier feed's type column. For colour and fuel use `registration_event`
+(joined by `vin` or `plate_norm`).
 
 ⚠ **Join carriers on `okpocode`, not `operator`.** The carrier register is 302
 snapshots and the operator's *name* changes within one legal entity
@@ -210,6 +211,121 @@ FROM vehicle_timeline WHERE plate_norm = :P ORDER BY date;      -- or WHERE vin 
 `date` is the best each source has: `oper_date`; `seizure_date` (else
 `insert_date`); `date_from` (else the first snapshot the row appeared in).
 
+### Canonical spellings: brand, model, colour, kind, body, fuel
+
+Every descriptive value is stored in **one canonical spelling** (`script/canon.py`,
+applied at load and to the whole file on 2026-08-25 — `db_meta.canon_applied`):
+
+- **brand** — the registry's own most frequent spelling: foreign makes in Latin
+  (`MERCEDES-BENZ`, `VOLKSWAGEN`, `SKODA`), post-Soviet makes in Cyrillic
+  (`ВАЗ`, `ЗАЗ`, `ГАЗ`, `БОГДАН`). `Mercedes-Benz`, `MERCEDES BENZ`, `MERSEDES`,
+  `DAIMLER-CHRYSLER`, `МЕРСЕДЕС` are all `MERCEDES-BENZ`; `VAZ`, `BAЗ` (Latin B),
+  `BA3` (digit 3), `LADA`-badged rows stay `LADA`. The registry's `'BRAND  MODEL'`
+  glue (two spaces, 37% of rows) is split: the brand column holds only the make.
+- **model** — upper-case, dashes/spaces unified, brand prefix removed
+  (`FORD FIESTA` → `FIESTA`), mixed-script look-alikes folded (`СAMRY` → `CAMRY`);
+  model codes take the script of their make (`ГАЗ 53А`, `BMW 320XI`).
+- **colour** — the registry's own vocabulary: its 11 hues (`БІЛИЙ БЕЖЕВИЙ
+  ЖОВТИЙ ЗЕЛЕНИЙ КОРИЧНЕВИЙ ОРАНЖЕВИЙ СІРИЙ СИНІЙ ФІОЛЕТОВИЙ ЧЕРВОНИЙ ЧОРНИЙ`),
+  its own placeholder `НЕВИЗНАЧЕНИЙ` ("undetermined" — every other feed's
+  `Невизначений` / `НЕОПРЕДЕЛЕН` / `НЕИЗВЕСТНО` / `МЕТАЛЛИК` maps there, so
+  "the source said unknown" stays distinct from `NULL` = "the source had no
+  colour"), and one documented extension `КОМБІНОВАНИЙ` (two-tone). Shades
+  the other feeds name (`СЕРЕБРИСТЫЙ`, `ГОЛУБОЙ`, `ВИШНЕВЫЙ`, Lada paint names)
+  fold to the nearest hue and the exact word survives in `alias`; Latin-typed
+  Cyrillic (`KPACHЫЙ`, `OXPA ЗОЛОТИСТАЯ`) is folded. `NULL` means only: no
+  colour in the source, a numeric paint code (`067` — kept in `alias`), or a
+  column title that leaked into the data.
+- **kind** — the registry's classes, validated against the registry by VIN for
+  every raw value (`Таксі` → `ЛЕГКОВИЙ` 100 %, fleet type `700` → `АВТОБУС`
+  95/95). Body styles the carrier feed puts in its type column become
+  `kind` + `body` in the registry's own words: `Тягач` → `ВАНТАЖНИЙ` +
+  `СІДЛОВИЙ ТЯГАЧ`, `Мікроавтобус` → `АВТОБУС` + `МІКРОАВТОБУС`, cranes /
+  sweepers / sewage tankers → `ВАНТАЖНИЙ` + `АВТОКРАН 10-20Т` / `ПІСКОРОЗКИДУВАЧ`
+  / `ЦИСТЕРНА АСЕНІЗАЦІЙНА` (that is where the registry files them; its
+  `СПЕЦІАЛІЗОВАНІ` class means medical/specialised passenger vehicles).
+  Off-road machinery the registry never sees (`ТРАКТОР`, `ЕКСКАВАТОР`,
+  `КОМБАЙН`, `ТРОЛЕЙБУС`, `ТРАМВАЙ`) keeps its own kind. ⚠ the carrier feed's
+  `Причіп` is a semi-trailer 84 % of the time by the registry's account; it is
+  stored as the feed says (`ПРИЧІП`).
+- **body** — the EU category suffix the registry glues on (`СЕДАН-B`, `ХЕТЧБЕК-В`
+  with Cyrillic В, `МОПЕД-А1`, `ПАСАЖИРСЬКИЙ-CID`, `СЕДАН В`) is dropped;
+  `СІДЕЛЬНИЙ`/`СІДЛОВИЙ ТЯГАЧ`, `ФУРГОН-РЕФРИЖЕРАТОР`/`ФУРГОН РЕФРИЖЕРАТОР`,
+  truncations (`МЕДДОПОМ`, `НЕБЕЗ. ВАН`) and typos are one value: 463 → 301.
+- **fuel** — the registry's classes including its placeholder `НЕ ВИЗНАЧЕНО`;
+  municipal `Газолін` and `G` are the CNG buses' `ГАЗ` (verified by VIN), `D`
+  is diesel.
+
+  **When is a value `NULL`?** Only when the source had nothing, when the
+  "value" is a column title that leaked into the data (`Колір`, `Тип
+  пального`, `Статус`), or when the word is not a value of that field at all
+  (`Інше` / `Прицеп` as a *make* — the trailer moves into `kind`/`body`; the
+  carrier feed's `Інші транспортні засоби` as a *kind*, which by VIN join is a
+  mix of semi-trailers, buses and vans). Every explicit "undetermined" word
+  maps to the registry's own placeholder, never to `NULL`, and every
+  transformed spelling is in `alias`.
+- **operation name / service centre / operator / police unit / crossing** —
+  light normalisation only: Latin `I` typed inside Cyrillic words
+  (`ПЕРЕРЕЄСТРАЦIЯ`), quote and dash variants, whitespace, stray quote runs from
+  broken CSV quoting; wording and case are kept. `dim_oper_name` 279 → 271,
+  `dim_dep` 721 → 709.
+
+The rules and the curated alias tables live in `docs/aliases/*.json`
+(`brand_by_model.json` holds the few spellings that mean two makers — `BA3` is
+ВАЗ for `21099` but БАЗ for `А079.14`); `docs/canon_report.md` lists every
+cluster of spellings that was merged, so a consumer can check any decision.
+`brand` is therefore safe to `=` against — the earlier advice to always `LIKE`
+no longer applies — but keep `LIKE` for the long tail of rare makes you have
+not seen in `docs/aliases/vocab.json`. The tables were audited a second time
+against the raw data (four independent reviews: alias-by-alias with row
+context, an unmerged-variant sweep, a VIN-join validation of every kind /
+colour / fuel value against the registry, and a review of every other field);
+what a reviewer flagged as wrong was reverted or made model-dependent
+(`docs/aliases/brand_by_model.json`: `BA3` is ВАЗ for `21099` but БАЗ for
+`А079.14`; `ДНЕПР` is a KMZ motorcycle for `МТ11` but the crane plant for
+`КС-5473Б`; `LIAZ 110.053` is the Czech truck maker, `ЛИАЗ 5256` the Russian
+bus plant).
+
+#### `alias` — search by the OLD spelling still works
+Nothing was thrown away: every raw spelling that canonicalisation changed is in
+`alias(field, raw, canon, brand, rows, raw_norm)` — `field` ∈ brand · model ·
+color · kind · body · fuel · purpose, `raw` exactly as the publisher wrote it,
+`raw_norm` upper-cased/whitespace-normalised for lookups, `brand` the canonical
+make for model rows (empty otherwise), `rows` how many source rows carried it.
+The ETL keeps feeding it on every load. Two ways to resolve a user's spelling:
+
+```sql
+-- what does 'Мерседес' / 'MERSEDES' / 'Mercedes Benz' mean?
+SELECT canon FROM alias WHERE field = 'brand' AND raw_norm = upper(:q) ORDER BY rows DESC LIMIT 1;
+-- every spelling that ever meant MERCEDES-BENZ (for suggestions / "did you mean")
+SELECT raw, rows FROM alias WHERE field = 'brand' AND canon = 'MERCEDES-BENZ' ORDER BY rows DESC;
+```
+or, in Python, `canon.resolve(con, 'brand', 'Мерседес')` — rules first (so
+spellings never seen before still resolve), alias table second. The web app
+exposes it as `GET /api/canon?field=brand&q=<text>` (optional `&brand=` for
+`field=model`). A value with `canon IS NULL` was a publisher placeholder
+(`'Невизначений'`, paint code `'067'`, `'ІНШЕ'`).
+
+### `dim_koatuu` — region codes → place names
+The official Держстат КОАТУУ classifier (39,420 objects, frozen 2020-12):
+`code` (10 digits, PK), `name`, `level` (1 oblast … 4 village), `category`,
+`oblast`, `raion`, `full_name` (`'ГАЛИЦЬКИЙ, ЛЬВІВ, ЛЬВІВСЬКА ОБЛАСТЬ/М.ЛЬВІВ'`).
+`registration_event.region_koatuu` resolves **exactly for 94.3% of rows**; the
+rest are codes of councils the 2020 classifier no longer lists, which resolve
+at raion level. Use the three-step fallback:
+
+```sql
+SELECT r.oper_date, coalesce(k1.full_name, k2.full_name, k3.name) AS region
+FROM registration_event r
+LEFT JOIN dim_koatuu k1 ON k1.code = r.region_koatuu
+LEFT JOIN dim_koatuu k2 ON k2.code = substr(r.region_koatuu,1,5)||'00000'
+LEFT JOIN dim_koatuu k3 ON k3.code = substr(r.region_koatuu,1,2)||'00000000'
+WHERE r.plate_norm = :P;
+```
+Loaded by `python script/koatuu.py` (downloads `results/ref/koatuu.json` from
+data.gov.ua dataset `d945de87` when missing); `db_meta.koatuu_classifier` holds
+the classifier's publication date.
+
 ### `db_meta` — what build is this
 `key/val` pairs: `built_at`, `schema_version`, `plate_norm_rule`,
 `newest_source_<kind>` (the newest publisher date loaded per feed). Read it
@@ -264,14 +380,10 @@ copy its logic or hit its HTTP API: `GET /api/lookup?plate=<raw plate>`.
 ## Gotchas
 
 - **Query on `plate_norm`, never `plate`.** Normalize input identically.
-- **`brand` is raw publisher text — always `LIKE`, never `=`.** It is deliberately
-  not normalised into a dim table (so you can filter without a join), but the
-  sources spell one manufacturer many ways: `MERCEDES-BENZ` (34,081),
-  `MERCEDES BENZ` (10,871), `Mercedes-Benz` (97), `MERCEDES` (58),
-  `Mercedes-benz` (42) — in `fleet_vehicle` alone, which has 815 distinct brand
-  strings. `WHERE brand = 'MERCEDES-BENZ'` silently misses a quarter of them. Use
-  `WHERE upper(brand) LIKE 'MERCEDES%'`. The registry's `brand` is worse: it often
-  carries brand+model together (`'SSANG YONG  REXTON'`).
+- **`brand` and `model` are canonical text** (see *Canonical spellings*): one
+  spelling per make across all three tables, brand never carries the model.
+  `WHERE brand = 'MERCEDES-BENZ'` is exact. Rare makes outside
+  `docs/aliases/vocab.json` are stored as the publisher spelled them (upper-cased).
 - **`plate_norm` can be `NULL`** on some `registration_event`/`fleet_vehicle` rows:
   the row was kept for its **VIN** because its plate was absent/implausible. Filter
   `plate_norm IS NOT NULL` for plate stats; use the `vin` index for those cars.
@@ -321,7 +433,7 @@ copy its logic or hit its HTTP API: `GET /api/lookup?plate=<raw plate>`.
   and a seats field occasionally holds a date (`12032013`). Do not read 0 as a
   measurement; it will not appear.
 - **No owner identities** — registry has only `person_type` (P/J) + `region_koatuu`
-  (raw KOATUU code, no name table yet). This is by design (privacy).
+  (KOATUU code; join `dim_koatuu` for the name). This is by design (privacy).
 - **Rows are deduped** (`row_hash`), so counts reflect distinct records, not raw
   source lines (source publishes heavy duplicate snapshots).
 - Open read-only and set a `busy_timeout`; the ETL may hold a write connection.

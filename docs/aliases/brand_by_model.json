@@ -1,0 +1,55 @@
+{
+ "_about": "Brand aliases that depend on the model: [rule-normalised brand key, regex tested against the rule-normalised model, canonical brand]. Checked before brand.json. Needed where one spelling covers two makers: 'BA3' is a typo for both ВАЗ (cars 2107, 21099) and БАЗ (buses А079.14, 2215) in the carrier register; 'MUSTANG' is the moto make Musstang (MT…) in the stolen list but the Chinese 'Mustang Yema' in the registry; 'ДНЕПР' is a KMZ motorcycle (МТ-11, 11, 16) or the Dnepr crane plant (КС-5473Б). 'ЛИАЗ'/'LIAZ': the registry uses both spellings for two makers — the Russian bus plant ЛиАЗ (5256, 677) and the Czech truck maker LIAZ (100.42, 110.xxx).",
+ "rules": [
+  [
+   "BA3",
+   "^(A|А)0\\d\\d|^2215|^22154|^(A|А)081",
+   "БАЗ"
+  ],
+  [
+   "BA3",
+   ".*",
+   "ВАЗ"
+  ],
+  [
+   "ВА3",
+   ".*",
+   "ВАЗ"
+  ],
+  [
+   "MUSTANG",
+   "^MT ?\\d",
+   "MUSSTANG"
+  ],
+  [
+   "ДНЕПР",
+   "^(МТ|MT|К-?750|K-?750)|^(11|12|16)$",
+   "КМЗ"
+  ],
+  [
+   "ДНЕПР",
+   "^(ДНЕПР|ДHEПP) ?(МТ|MT|11|16)",
+   "КМЗ"
+  ],
+  [
+   "ЛИАЗ",
+   "^1[01]\\d\\.",
+   "LIAZ"
+  ],
+  [
+   "LIAZ",
+   "^(5256|677|52\\d\\d|6212)",
+   "ЛИАЗ"
+  ],
+  [
+   "LIAZ",
+   "^1[01]\\d\\.",
+   "LIAZ"
+  ],
+  [
+   "LIAZ",
+   ".*",
+   "ЛИАЗ"
+  ]
+ ]
+}

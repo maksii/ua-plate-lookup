@@ -1,0 +1,10 @@
+{
+ "_about": "Status aliases (municipal rosters): one spelling per state; keys are rule-normalised (upper). Carrier licence states and border queue states are already clean. null only for the column title 'Статус' that leaked into a file.",
+ "ВИКОРИ-СТОВУЄТЬСЯ": "ВИКОРИСТОВУЄТЬСЯ",
+ "ВИКОРИСТОРУЄТЬСЯ": "ВИКОРИСТОВУЄТЬСЯ",
+ "ВИКОРИСТОАУЄТЬСЯ": "ВИКОРИСТОВУЄТЬСЯ",
+ "ВИКОРИСТОВУЄТЬСЯ": "ВИКОРИСТОВУЄТЬСЯ",
+ "РЕЗЕРВНИЙ": "РЕЗЕРВ",
+ "НЕПРАЦЮЄ": "НЕ ПРАЦЮЄ",
+ "СТАТУС": null
+}

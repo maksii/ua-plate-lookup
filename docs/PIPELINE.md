@@ -57,6 +57,14 @@ python script/coverage.py                # -> docs/coverage.json ('lost' = the d
 python script/etl.py                      # full build into results/vehicles.db
 #   subset smoke test:  python script/etl.py --only municipal_fleet stolen --reset
 
+# 6b. Region names: КОАТУУ classifier -> dim_koatuu (once; re-run after --reset)
+python script/koatuu.py
+
+# 6c. Canonical spellings. etl.py already canonicalises every row it loads
+#     (canon.canon_row); run --apply only after changing a rule or an alias
+#     table, to rewrite what is already in the DB. --report lists the clusters.
+python script/canon.py --vocab --report --apply
+
 # 7. Serve the lookup UI
 python script/webapp.py                    # http://localhost:8000
 ```
@@ -95,6 +103,40 @@ the query identically.
 - **row level**: every row carries a `row_hash` (UNIQUE, `INSERT OR IGNORE`), so
   overlapping yearly files and duplicate download copies never double-count.
 Re-run `python script/etl.py` any time to fold in new/updated files.
+
+## One spelling per thing
+
+`script/canon.py` gives brand/model/colour/kind/body/fuel one canonical
+spelling: deterministic rules (case, whitespace, dashes, mixed Cyrillic/Latin
+look-alikes, the registry's `'BRAND  MODEL'` glue, the EU category suffix on
+body styles), a vocabulary of the registry's own spellings with row counts
+(`docs/aliases/vocab.json`, decides script when both readings exist), and
+curated alias tables (`docs/aliases/<field>.json`: transliterations, synonyms,
+other languages, junk → NULL). `row_hash` is computed over the raw values
+before canonicalisation, so idempotency is untouched, and every changed
+spelling is recorded in the `alias` table (built from the raw values by
+`--apply` before it rewrites them, fed by the ETL afterwards) so a lookup by
+the old value still finds its rows. Add an alias → re-run `canon.py --apply`;
+the report (`docs/canon_report.md`) shows what merged. Rules that need the
+model to pick the make live in `docs/aliases/brand_by_model.json`.
+
+Rewriting an already-canonical DB is safe (idempotent — `--apply` twice
+changes nothing, and `verify` checks that no (brand, model) pair would change
+again), but a rule that CHANGES a decision (e.g. `LIAZ` no longer folded into
+`ЛИАЗ`) can only be undone from the raw values: keep
+`results/vehicles.pre-canon.db` (or rebuild from the mirror) and re-apply from
+it, as was done on 2026-08-26. Model spellings that differ only by
+spaces/dashes/dots within one make are snapped to the make's most frequent
+spelling; that data-derived list is written to
+`docs/aliases/model_generated.json` so the ETL applies the same choice to new
+rows. Curated `docs/aliases/model.json` entries win over generated ones.
+
+Source-mapping fixes that came out of the 2026-08-26 review (resolver /
+loader, need a reload of the kind): `agencyId` / `carrierId` → `okpocode`,
+`capacity_seated` (not total `capacity`) → `seats`, chassis / engine numbers
+get the same placeholder rejection as VINs, `region_koatuu` is zero-padded to
+10 digits, VIN lookups in the web app try both look-alike readings (the
+registry stores ~8 k VINs with Cyrillic letters as published).
 
 ## Snapshot feeds are history, not state
 
@@ -145,7 +187,8 @@ Given a plate → `plate_norm`:
   both groups as EXTRA.
 - The stolen tables are append-only snapshots: a vehicle removed from the
   wanted list upstream is still in `stolen_vehicle` from the earlier load.
-- `region_koatuu` is stored as the raw KOATUU code (no code→name table yet).
+- `region_koatuu` is the raw KOATUU code; `dim_koatuu` (script/koatuu.py) names
+  94.3% of rows exactly and the rest at raion level (see DATABASE.md).
 - WARN files in gate B are sources with **no road plate to find**: municipal
   electric transport keyed by depot number, and templates whose plate column
   holds `null`/`-`/`не застосовується`. Loaded rows are dropped by the keep-rule;

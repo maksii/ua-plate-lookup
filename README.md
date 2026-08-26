@@ -37,6 +37,8 @@ python script/fix_reports.py              # apply reviewed manual dataset fixes
 python script/check_reports.py            # gate A (structure)   -> must print RED 0
 python script/validate_mappings.py        # gate B (real extract) -> must print FAIL 0
 python script/etl.py                      # build results/vehicles.db
+python script/koatuu.py                   # region codes -> names (dim_koatuu)
+python script/canon.py --report --apply   # one spelling per brand/model/colour/kind (docs/aliases/)
 ```
 
 `etl.py` is idempotent and incremental — re-run it any time to fold in new or

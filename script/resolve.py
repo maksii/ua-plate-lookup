@@ -19,6 +19,9 @@ import re
 # "номер маршруту" resolves to route, not plate. Patterns are already casefolded.
 SYN = [
     ("route",      ["маршрут", "route"]),
+    # the operator's ЄДРПОУ — the stable identity the carrier feed already has
+    # (okpocode); municipal templates call it agencyId, the border queue carrierId
+    ("okpocode",   ["okpocode", "agencyid", "agency_id", "carrierid", "єдрпоу", "edrpou"]),
     ("operator",   ["перевізник", "agency_name", "agencyname", "agency name",
                     "carriername", "власник", "підприємств", "балансоутримувач"]),
     # validity of the operator relationship / the sighting. Standard template:
@@ -47,9 +50,9 @@ SYN = [
 ]
 # columns we deliberately ignore even if present (not car-identity)
 IGNORE = ["№ п/п", "з/п", "кількість", "графік", "wheelchair", "lowfloor", "bikes",
-          "uid", "agency_id", "agencyid", "ідентифікатор", "тариф", "вартість",
+          "uid", "ідентифікатор", "тариф", "вартість",
           "знос", "інвентарн", "createddatetime", "aproveddatetime", "permitdatetime",
-          "cancellationdatetime"]
+          "cancellationdatetime", "capacity_standing", "стоячих"]
 
 
 def nkey(s):
@@ -82,6 +85,13 @@ def resolve_row(row):
         if c and c not in taken:
             out[i] = c
             taken.add(c)
+    # 'capacity' (total, 101) sits before 'capacity_seated' (29) in the GTFS-style
+    # template; seats must be the seated figure, as in the carrier feed
+    seated = next((i for i, cell in enumerate(row) if "seated" in nkey(cell) or "сидін" in nkey(cell)
+                   or "сидяч" in nkey(cell)), None)
+    if seated is not None:
+        out = {i: c for i, c in out.items() if c != "seats"}
+        out[seated] = "seats"
     return out
 
 
